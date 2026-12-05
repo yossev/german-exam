@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grammar mixes + grammar exam</title><link rel="stylesheet" href="assets/core.css">
+<style>.rulebar{border-left:4px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:8px;margin:8px 0 12px}</style>
+<style>.ptabs{position:sticky;top:0;z-index:50;display:flex;gap:6px;background:var(--bg);padding:8px 0;margin-bottom:8px}.ptabs a{flex:1;text-align:center;padding:12px 6px;border-radius:10px;border:2px solid var(--line);font-weight:700;text-decoration:none;color:inherit}.ptabs a.on{border-color:var(--accent);background:var(--accent-soft)}</style></head>
+<body data-day="drills">
+<div class="wrap">
+<div class="ptabs"><a href="index.html">📋 Cheat sheet</a><a class="on" href="exam.html#exam">🏁 Grammar exam</a></div>
+<h1>Grammar mixes + full grammar exam</h1>
+<p class="sub">One mix per topic (same style as the L12 Mixed). Do the topic mixes first, then the big exam at the bottom. </p>
+<nav class="nav" id="nav"></nav>
+<div id="out"></div>
+
+<section class="block card" id="exam" style="border:2px solid var(--accent)">
+  <div class="block-head"><h2>🏁 Full grammar exam: 30 random questions from every topic</h2><span class="pill">20 min</span></div>
+  <p class="small">No rule box here, like the real exam. Tap <b>↻ New exam</b> for a fresh set.</p>
+  <button class="primary" id="newExam">▶ Start exam</button>
+  <div id="d-exam" style="margin-top:12px"></div>
+</section>
+</div>
+<script src="assets/core.js"></script>
+<script src="assets/drills_extra.js"></script>
+<script>
+const {mcq,shuffle}=DH;
+(()=>{const st=DH.state;if(st.drillsReset1)return;['blocks','navMark'].forEach(k=>{if(st[k])Object.keys(st[k]).filter(x=>x.startsWith('drills:')).forEach(x=>delete st[k][x]);});st.drillsReset1=1;DH.save();})();
+// a:0 is always the right answer (options get shuffled on screen)
+const T=[
+{id:'t-hatist',t:'hat or ist',g:'g2',rule:'<b>Ask in order. First YES wins.</b><table class="t small"><tr><th>IF</th><th>THEN</th><th>Example</th></tr><tr><td>you <b>move from A → B</b> (fahren, gehen, fliegen, kommen, umziehen, reisen)</td><td><b>ist</b></td><td>Ich <b>bin</b> nach Berlin gefahren.</td></tr><tr><td>you <b>change</b> (aufstehen, aufwachen, werden, einschlafen, passieren)</td><td><b>ist</b></td><td>Er <b>ist</b> Arzt geworden.</td></tr><tr><td>the verb is <b>sein</b> or <b>bleiben</b></td><td><b>ist</b></td><td>Ich <b>bin</b> zu Hause geblieben.</td></tr><tr><td>everything else, also <b>staying still</b> (wohnen, schlafen, sitzen, arbeiten, essen)</td><td><b>hat</b></td><td>Wir <b>haben</b> in Kairo gewohnt.</td></tr></table><b>Hook:</b> ist = your body moves or changes. hat = everything else.<br><b>Forms:</b> ich bin/habe · du bist/hast · er ist/hat · wir sind/haben · ihr seid/habt · sie sind/haben',q:[
+ ['Ich ___ nach Berlin gefahren.',['bin','habe'],'move A → B → ist'],
+ ['Wir ___ Pizza gegessen.',['haben','sind'],'no movement → hat'],
+ ['Er ___ um 6 Uhr aufgestanden.',['ist','hat'],'change (get up) → ist'],
+ ['Sie ___ lange geschlafen.',['hat','ist'],'staying still → hat'],
+ ['Ich ___ drei Jahre in Kairo gewohnt.',['habe','bin'],'staying still → hat'],
+ ['Was ___ passiert?',['ist','hat'],'passieren = change → ist'],
+ ['Wir ___ zu Hause geblieben.',['sind','haben'],'bleiben → ist'],
+ ['___ du schon in Deutschland gewesen?',['Bist','Hast'],'sein → ist'],
+ ['Er ___ Arzt geworden.',['ist','hat'],'werden = change → ist'],
+ ['Ich ___ den ganzen Tag gearbeitet.',['habe','bin'],'no movement → hat'],
+ ['Sie ___ nach München umgezogen.',['ist','hat'],'move A → B → ist'],
+ ['Wir ___ ins Kino gegangen.',['sind','haben'],'move A → B → ist'],
+]},
+{id:'t-ge',t:'the ge-word',g:'g3',rule:'<b>Step 1 · Where does ge go?</b><table class="t small"><tr><th>IF the verb</th><th>THEN</th><th>Example</th></tr><tr><td>starts with <b>be- ver- er- ent- emp- zer-</b> or ends in <b>-ieren</b></td><td><b>no ge</b></td><td>verstanden · bekommen · studiert</td></tr><tr><td>starts with <b>an- auf- ein- aus- mit- vor- um- zu- ab-</b></td><td><b>ge in the middle</b></td><td>an<b>ge</b>fangen · ein<b>ge</b>kauft · auf<b>ge</b>standen</td></tr><tr><td>none of these</td><td><b>ge at the start</b></td><td><b>ge</b>lernt · <b>ge</b>trunken</td></tr></table><b>Step 2 · -t or -en?</b><table class="t small"><tr><th>IF</th><th>THEN</th><th>Example</th></tr><tr><td><b>-t</b> sounds weird (gefahrt? getrinkt? gegesst?)</td><td><b>-en</b></td><td>gefahren · getrunken · gegessen · gekommen · geschrieben</td></tr><tr><td>stem ends in <b>-t / -d</b></td><td><b>-et</b></td><td>gearbeitet · gewartet</td></tr><tr><td>anything else (default!)</td><td><b>-t</b></td><td>gelernt · gemacht · gekauft · gespielt</td></tr></table>',q:[
+ ['Ich habe Deutsch ___ . (lernen)',['gelernt','gelernen','lernt'],'normal verb → ge…t'],
+ ['Er hat einen Brief ___ . (schreiben)',['geschrieben','geschreibt','schreibt'],'schreiben is irregular → -en'],
+ ['Ich habe das nicht ___ . (verstehen)',['verstanden','geverstanden','verstehen'],'ver- → no ge'],
+ ['Sie hat Informatik ___ . (studieren)',['studiert','gestudiert','studieren'],'-ieren → no ge'],
+ ['Der Film hat um 8 Uhr ___ . (anfangen)',['angefangen','geanfangen','angefangt'],'an- → ge in the middle · fangen is irregular → -en (even though the middle stays)'],
+ ['Ich habe im Supermarkt ___ . (einkaufen)',['eingekauft','geeinkauft','eingekaufen'],'ein- → ge in the middle, middle stays → -t'],
+ ['Wir haben lange ___ . (warten)',['gewartet','gewartt','gewarten'],'stem ends in -t → -et'],
+ ['Er hat ein Geschenk ___ . (bekommen)',['bekommen','gebekommen','bekommt'],'be- → no ge'],
+ ['Sie ist nach Hamburg ___ . (umziehen)',['umgezogen','geumzogen','umgezieht'],'um- → ge in the middle'],
+ ['Ich habe Kaffee ___ . (trinken)',['getrunken','getrinkt','getrankt'],'trinken is irregular → -en'],
+ ['Wir haben viel ___ . (arbeiten)',['gearbeitet','gearbeit','arbeitet'],'stem ends in -t → -et'],
+ ['Er ist um 7 Uhr ___ . (aufstehen)',['aufgestanden','aufgesteht','geaufstanden'],'auf- → ge in the middle'],
+]},
+{id:'t-praet',t:'Präteritum',g:'g4',rule:'<table class="t small"><tr><th>IF the verb is</th><th>THEN</th><th>Example</th></tr><tr><td><b>sein</b></td><td><b>war</b></td><td>Ich war krank.</td></tr><tr><td><b>haben</b></td><td><b>hatte</b></td><td>Wir hatten keine Zeit.</td></tr><tr><td>a <b>modal</b> (können, müssen, dürfen, wollen, sollen)</td><td><b>drop the dots + -te</b></td><td>können → konnte · müssen → musste · dürfen → durfte</td></tr><tr><td><b>möchten</b></td><td><b>wollte</b></td><td>Ich wollte Pilot werden.</td></tr></table><b>Endings (ich = er!):</b><table class="t small"><tr><th>ich</th><th>du</th><th>er/sie/es</th><th>wir</th><th>ihr</th><th>sie/Sie</th></tr><tr><td>war</td><td>war<b>st</b></td><td>war</td><td>war<b>en</b></td><td>war<b>t</b></td><td>war<b>en</b></td></tr><tr><td>musste</td><td>musste<b>st</b></td><td>musste</td><td>musste<b>n</b></td><td>musste<b>t</b></td><td>musste<b>n</b></td></tr></table><b>Trap:</b> NO dots in the past. Dots = polite (hätte, wäre, könnte).',q:[
+ ['Gestern ___ ich krank. (sein)',['war','warte','wäre'],'sein → war, ich = no ending'],
+ ['Wir ___ keine Zeit. (haben)',['hatten','hätten','hatte'],'wir → -n, no dots (past)'],
+ ['___ du gestern zu Hause? (sein)',['Warst','Wart','Wärst'],'du → -st'],
+ ['Ich ___ gestern arbeiten. (müssen)',['musste','müsste','mussten'],'drop the dots + -te'],
+ ['Er ___ nicht kommen. (können)',['konnte','könnte','konnten'],'er = ich → no ending, no dots'],
+ ['Ihr ___ letzte Woche in Berlin. (sein)',['wart','wardet','waren'],'ihr → -t'],
+ ['Als Kind ___ ich Pilot werden. (möchten)',['wollte','möchtete','mochte'],'möchten has no past → wollte'],
+ ['Wir ___ früh aufstehen. (müssen)',['mussten','musste','müssten'],'wir → -n, no dots'],
+ ['Du ___ damals ein Auto. (haben)',['hattest','hatte','hättest'],'du → -st'],
+ ['Die Kinder ___ nicht rauchen. (dürfen)',['durften','dürften','durfte'],'plural → -n, no dots'],
+ ['Ich ___ sehr müde. (sein)',['war','wart','waren'],'ich → no ending'],
+]},
+{id:'t-k2',t:'hätte · wäre · könnte · würde',g:'g5',rule:'<table class="t small"><tr><th>IF</th><th>THEN</th><th>Example</th></tr><tr><td>there is <b>another verb at the end</b></td><td><b>würde</b> (or <b>könnte</b>) + verb last</td><td>Ich würde gern nach Spanien <b>fahren</b>.</td></tr><tr><td>you want to <b>have</b> something (no other verb)</td><td><b>hätte</b></td><td>Ich hätte gern einen Kaffee.</td></tr><tr><td>it means <b>would be</b></td><td><b>wäre</b></td><td>Das wäre super! · Wären Sie so nett …?</td></tr><tr><td>a polite <b>question to Sie</b> asking for help</td><td><b>Könnten Sie</b> … ?</td><td>Könnten Sie mir bitte helfen?</td></tr><tr><td>an <b>order</b> (Warten Sie!)</td><td><b>Würden Sie bitte</b> … ?</td><td>Würden Sie bitte warten?</td></tr></table><b>Endings</b> = same as past: ich hätte · du hätte<b>st</b> · er hätte · wir hätte<b>n</b> · ihr hätte<b>t</b> · Sie hätte<b>n</b><br><b>Hook:</b> polite = add dots. hatte → h<b>ä</b>tte · war → w<b>ä</b>re · konnte → k<b>ö</b>nnte',q:[
+ ['___ Sie mir bitte helfen?',['Könnten','Konnten','Hätten'],'verb at the end (helfen) + polite → Könnten (dots!)'],
+ ['Ich ___ gern einen Kaffee.',['hätte','würde','wäre'],'no other verb, want to have → hätte'],
+ ['Ich ___ gern nach Spanien fahren.',['würde','hätte','wäre'],'another verb at the end (fahren) → würde'],
+ ['Das ___ super!',['wäre','hätte','würde'],'would be → wäre'],
+ ['___ Sie am Montag Zeit?',['Hätten','Würden','Wären'],'have time → hätten'],
+ ['„Warten Sie!“ polite → ___ Sie bitte warten?',['Würden','Wären','Hätten'],'order → Würden Sie bitte …?'],
+ ['___ du mir dein Buch geben?',['Könntest','Könnte','Konntest'],'du → -st, polite → dots'],
+ ['Wir ___ gern ein Doppelzimmer.',['hätten','hätte','würden'],'want to have, wir → -n'],
+ ['Ich ___ an deiner Stelle zum Arzt gehen.',['würde','hätte','wäre'],'another verb at the end (gehen) → würde'],
+ ['Ich ___ jetzt gern mehr Zeit. (a wish)',['hätte','hatte'],'wish = dots → hätte (hatte = past)'],
+ ['___ Sie so nett und schließen das Fenster?',['Wären','Hätten','Könnten'],'“would you be so kind” → Wären'],
+]},
+{id:'t-dat',t:'dem · der · den · einen',g:'g7',rule:'<div style="font-size:17px;margin:4px 0 10px">⚡ <b>2-liner:</b><br>1. After <b>mit / von / bei / zu / aus / nach</b> (or helfen, danken, gefallen): der/das → <b>dem</b> · die → <b>der</b><br>2. Otherwise only <b>der → den</b> changes. Everything else stays the same.</div><details><summary>full tables</summary><b>Step 1 · Dativ or Akkusativ?</b><table class="t small"><tr><th>IF</th><th>THEN</th></tr><tr><td><b>mit · von · bei · zu · aus · nach · seit</b> before it</td><td><b>Dativ</b></td></tr><tr><td>verb is <b>helfen · danken · gehören · gefallen</b></td><td><b>Dativ</b></td></tr><tr><td>the <b>person who gets</b> something (geben, schenken)</td><td><b>Dativ</b></td></tr><tr><td>anything else (haben, suchen, kaufen, sehen)</td><td><b>Akkusativ</b></td></tr></table><b>Step 2 · pick from the box</b><table class="t small"><tr><th></th><th>der-word</th><th>das-word</th><th>die-word</th><th>plural</th></tr><tr><td><b>Akkusativ</b></td><td><b>den / einen</b></td><td>das / ein</td><td>die / eine</td><td>die</td></tr><tr><td><b>Dativ</b></td><td><b>dem / einem</b></td><td><b>dem / einem</b></td><td><b>der / einer</b></td><td><b>den</b> + noun<b>-n</b></td></tr></table><b>Shortcut:</b> Akkusativ only changes <b>der → den</b>. Dativ changes everything: <b>m · m · r · n</b>.<br><b>Example:</b> Ich fahre mit ___ Bus → mit = Dativ → der Bus → <b>dem</b>.</details>',q:[
+ ['Ich fahre mit ___ Bus. (der Bus)',['dem','den','der'],'mit → Dativ, der → dem'],
+ ['Ich wohne bei ___ Mutter. (meine Mutter)',['meiner','meine','meinem'],'bei → Dativ, die → -er'],
+ ['Das Buch gehört ___ Mann. (der Mann)',['dem','den','der'],'gehören → Dativ'],
+ ['Ich helfe ___ Frau. (die Frau)',['der','die','dem'],'helfen → Dativ, die → der'],
+ ['Ich suche ___ Job. (der Job)',['einen','einem','ein'],'suchen hits it directly → Akkusativ, der → einen'],
+ ['Ich gebe ___ Kind ein Eis. (das Kind)',['dem','das','den'],'the person who gets it → Dativ, das → dem'],
+ ['Ich spiele mit den ___ . (die Kinder)',['Kindern','Kinder','Kinders'],'Dativ plural → noun gets -n'],
+ ['Ich habe ___ Bruder. (der Bruder)',['einen','einem','ein'],'haben → Akkusativ, der → einen'],
+ ['Wir danken ___ Lehrerin. (die Lehrerin)',['der','die','den'],'danken → Dativ, die → der'],
+ ['Er kommt aus ___ Türkei. (die Türkei)',['der','die','dem'],'aus → Dativ, die → der'],
+ ['Ich kaufe ___ Tisch. (der Tisch)',['einen','einem','einer'],'kaufen hits it directly → Akkusativ'],
+ ['Ich schenke ___ Freund ein Buch. (mein Freund)',['meinem','meinen','mein'],'the person who gets it → Dativ, der → -em'],
+]},
+{id:'t-pron',t:'mir · mich · ihm · ihn',g:'g7',rule:'<b>Step 1 · Dativ or Akkusativ?</b><table class="t small"><tr><th>IF</th><th>THEN</th></tr><tr><td>verb is <b>helfen · danken · gefallen · schmecken · gehören</b>, or <b>es geht</b></td><td><b>Dativ</b></td></tr><tr><td>the person <b>gets</b> something (geben, schenken, schreiben, zeigen)</td><td><b>Dativ</b></td></tr><tr><td>the verb <b>hits the person directly</b> (sehen, lieben, besuchen, anrufen, fragen)</td><td><b>Akkusativ</b></td></tr></table><b>Step 2 · pick from the box</b><table class="t small"><tr><th></th><th>ich</th><th>du</th><th>er</th><th>sie</th><th>es</th><th>wir</th><th>ihr</th><th>sie (they)</th><th>Sie</th></tr><tr><td><b>Akkusativ</b></td><td>mich</td><td>dich</td><td><b>ihn</b></td><td>sie</td><td>es</td><td>uns</td><td>euch</td><td>sie</td><td>Sie</td></tr><tr><td><b>Dativ</b></td><td><b>mir</b></td><td><b>dir</b></td><td><b>ihm</b></td><td><b>ihr</b></td><td>ihm</td><td>uns</td><td>euch</td><td><b>ihnen</b></td><td><b>Ihnen</b></td></tr></table><b>Hook:</b> Dativ er = ih<b>m</b> (like de<b>m</b>) · Akkusativ er = ih<b>n</b> (like de<b>n</b>).',q:[
+ ['Kannst du ___ helfen? (ich)',['mir','mich','ich'],'helfen → Dativ → mir'],
+ ['Ich sehe ___ jeden Tag. (er)',['ihn','ihm','er'],'sehen hits directly → ihn'],
+ ['Das Kleid gefällt ___ . (sie, she)',['ihr','sie','ihnen'],'gefallen → Dativ, she → ihr'],
+ ['Ich danke ___ ! (Sie, polite)',['Ihnen','Sie','Ihr'],'danken → Dativ → Ihnen'],
+ ['Ich liebe ___ . (du)',['dich','dir','du'],'lieben hits directly → dich'],
+ ['Wie geht es ___ ? (du)',['dir','dich','du'],'es geht + Dativ → dir'],
+ ['Ich gebe ___ das Buch. (er)',['ihm','ihn','er'],'the person who gets it → ihm'],
+ ['Die Pizza schmeckt ___ . (wir)',['uns','euch','wir'],'schmecken → Dativ, wir → uns'],
+ ['Ich besuche ___ morgen. (sie, they)',['sie','ihnen','ihr'],'besuchen hits directly → sie'],
+ ['Ich schreibe ___ eine E-Mail. (ihr, you all)',['euch','ihr','euer'],'who gets it, ihr → euch'],
+]},
+{id:'t-order',t:'order of two objects',g:'g8',rule:'<table class="t small"><tr><th>IF</th><th>THEN</th><th>Example</th></tr><tr><td>the <b>thing is a pronoun</b> (es, ihn, sie)</td><td><b>thing first</b>, then person</td><td>Ich gebe <b>es</b> ihm. · Er zeigt <b>sie</b> mir.</td></tr><tr><td>the thing is a normal noun</td><td><b>person first</b>, then thing</td><td>Ich gebe <b>ihm</b> das Buch. · Ich gebe <b>dem Kind</b> das Buch.</td></tr></table><b>Hook:</b> a short pronoun thing (es) jumps to the front. Otherwise: <b>who first, what second</b>.',q:[
+ ['Which is correct?',['Ich gebe ihm das Buch.','Ich gebe das Buch ihm.'],'thing is a noun → person first'],
+ ['Which is correct?',['Ich gebe es ihm.','Ich gebe ihm es.'],'thing is a pronoun (es) → thing first'],
+ ['Which is correct?',['Sie schenkt ihrer Mutter Blumen.','Sie schenkt Blumen ihrer Mutter.'],'thing is a noun → person first'],
+ ['Which is correct? (sie = the photos)',['Er zeigt sie mir.','Er zeigt mir sie.'],'thing is a pronoun → thing first'],
+ ['Which is correct?',['Kannst du mir das Foto zeigen?','Kannst du das Foto mir zeigen?'],'person first, verb last'],
+ ['Which is correct?',['Ich empfehle Ihnen das Hotel.','Ich empfehle das Hotel Ihnen.'],'person first'],
+ ['Which is correct? (ihn = the pen)',['Ich kaufe ihn dir.','Ich kaufe dir ihn.'],'thing is a pronoun → thing first'],
+ ['Which is correct?',['Wir geben dem Lehrer den Test.','Wir geben den Test dem Lehrer.'],'both nouns → person (Dativ) first'],
+]},
+{id:'t-conj',t:'weil · dass · wenn · wann · denn',g:'g10',rule:'<table class="t small"><tr><th>IF</th><th>THEN</th><th>Verb goes</th><th>Example</th></tr><tr><td>a <b>reason</b> (because)</td><td><b>weil</b></td><td>LAST</td><td>…, weil ich krank <b>bin</b>.</td></tr><tr><td>a <b>reason</b>, but the verb is <b>2nd</b> after the gap</td><td><b>denn</b></td><td>stays 2nd</td><td>…, denn ich <b>bin</b> krank.</td></tr><tr><td>after <b>glauben · denken · sagen · hoffen · wissen · finden · es ist wichtig</b></td><td><b>dass</b></td><td>LAST</td><td>Ich glaube, dass er recht <b>hat</b>.</td></tr><tr><td>a <b>condition</b> (if) or <b>whenever</b></td><td><b>wenn</b></td><td>LAST</td><td>Wenn ich Zeit <b>habe</b>, komme ich.</td></tr><tr><td>a <b>question about time</b> (when?), also hidden: Ich weiß nicht, …</td><td><b>wann</b></td><td>question</td><td>Wann kommst du?</td></tr></table><b>Hook:</b> w<b>a</b>nn = question (both have a) · w<b>e</b>nn = if · <b>denn</b> = the only one that keeps the verb 2nd. Look at where the verb is after the gap!',q:[
+ ['Ich bleibe zu Hause, ___ ich krank bin.',['weil','denn','dass'],'reason + verb at the end → weil'],
+ ['Ich bleibe zu Hause, ___ ich bin krank.',['denn','weil','dass'],'reason + verb stays 2nd → denn'],
+ ['Ich glaube, ___ er recht hat.',['dass','wenn','weil'],'after glauben → dass'],
+ ['___ ich Zeit habe, komme ich.',['Wenn','Wann','Dass'],'if → wenn'],
+ ['___ kommst du nach Hause?',['Wann','Wenn','Dass'],'question about time → wann'],
+ ['Ich weiß nicht, ___ der Zug kommt.',['wann','wenn','denn'],'hidden time question → wann'],
+ ['Es ist wichtig, ___ du pünktlich bist.',['dass','denn','wann'],'es ist wichtig → dass'],
+ ['___ es regnet, nehme ich den Bus.',['Wenn','Wann','Denn'],'if → wenn'],
+ ['Ich lerne Deutsch, ___ ich in Deutschland studieren will.',['weil','dass','wenn'],'reason + verb last → weil'],
+ ['Sie hofft, ___ sie die Prüfung besteht.',['dass','weil','wann'],'after hoffen → dass'],
+]},
+{id:'t-pos',t:'where the verb goes',g:'g11',rule:'<table class="t small"><tr><th>IF</th><th>THEN</th><th>Example</th></tr><tr><td>a <b>normal sentence</b></td><td>conjugated verb <b>2nd</b> · ge-word / infinitive <b>LAST</b></td><td>Gestern <b>habe</b> ich viel <b>gelernt</b>.</td></tr><tr><td>the sentence <b>does not start</b> with the person</td><td>person comes <b>right after</b> the verb</td><td>Morgen <b>muss ich</b> arbeiten. (not: Morgen ich muss)</td></tr><tr><td>a <b>yes/no question</b></td><td>verb <b>1st</b></td><td><b>Hast</b> du das verstanden?</td></tr><tr><td>after <b>weil · dass · wenn</b></td><td>conjugated verb <b>LAST</b> (after the other verb)</td><td>…, weil ich arbeiten <b>muss</b>. · …, dass er gekommen <b>ist</b>.</td></tr><tr><td>the sentence <b>starts</b> with the weil/wenn part</td><td><b>verb , verb</b></td><td>Wenn ich Zeit <b>habe</b>, <b>komme</b> ich.</td></tr></table><b>Count the positions:</b> [1 one block] [2 VERB] [3 …] [LAST other verb]. A block can be one word (Gestern) or several (Am Wochenende).',q:[
+ ['Which is correct?',['Gestern habe ich viel gelernt.','Gestern ich habe viel gelernt.','Gestern habe ich gelernt viel.'],'verb 2nd, ge-word last'],
+ ['Which is correct?',['Ich bleibe zu Hause, weil ich krank bin.','Ich bleibe zu Hause, weil ich bin krank.','Ich bleibe zu Hause, weil bin ich krank.'],'weil → verb last'],
+ ['Which is correct?',['Wenn ich Zeit habe, komme ich.','Wenn ich Zeit habe, ich komme.','Wenn ich habe Zeit, komme ich.'],'verb , verb'],
+ ['Which is correct?',['Ich weiß, dass er gekommen ist.','Ich weiß, dass er ist gekommen.','Ich weiß, dass ist er gekommen.'],'dass → conjugated verb (ist) LAST'],
+ ['Which is correct?',['Hast du das verstanden?','Hast du verstanden das?','Verstanden hast du das?'],'yes/no question → verb 1st, ge-word last'],
+ ['Which is correct?',['Morgen muss ich arbeiten.','Morgen ich muss arbeiten.','Morgen muss arbeiten ich.'],'verb 2nd, person right after it'],
+ ['Which is correct?',['Ich lerne, weil ich die Prüfung bestehen will.','Ich lerne, weil ich will die Prüfung bestehen.','Ich lerne, weil will ich die Prüfung bestehen.'],'weil → conjugated verb (will) LAST'],
+ ['Which is correct?',['Am Wochenende bin ich nach Frankfurt gefahren.','Am Wochenende ich bin nach Frankfurt gefahren.','Am Wochenende bin ich gefahren nach Frankfurt.'],'verb 2nd, ge-word last'],
+ ['Which is correct?',['Ich würde gern einen Döner essen.','Ich würde essen gern einen Döner.','Ich gern würde einen Döner essen.'],'würde 2nd, other verb last'],
+ ['Which is correct?',['Weil ich müde war, bin ich früh schlafen gegangen.','Weil ich müde war, ich bin früh schlafen gegangen.','Weil ich war müde, bin ich früh schlafen gegangen.'],'verb , verb'],
+]},
+{id:'t-adj',t:'adjective endings',g:'g9',rule:'<b>Look only at the word right before the adjective. First YES wins.</b><table class="t small"><tr><th>#</th><th>IF</th><th>THEN</th><th>Example</th></tr><tr><td>0</td><td>after <b>ist / sind / finde</b></td><td><b>no ending</b></td><td>Das Zimmer ist hell.</td></tr><tr><td>1</td><td><b>NO word</b> before it</td><td>steal der/das/die: der→<b>-er</b> · das→<b>-es</b> · die→<b>-e</b> · plural→<b>-e</b> · den→<b>-en</b><br>after mit/in/von: der/das-noun→<b>-em</b> · die-noun→<b>-er</b></td><td>Frisch<b>er</b> Kaffee · heiß<b>en</b> Tee trinken · in ruhig<b>er</b> Lage</td></tr><tr><td>2</td><td>word ends in <b>-n / -m</b>, or <b>Dativ</b>, or <b>plural</b></td><td><b>-en</b></td><td>einen gut<b>en</b> Job · in einem alt<b>en</b> Haus · die klein<b>en</b> Kinder</td></tr><tr><td>3</td><td>just <b>ein / kein / mein</b></td><td>der-noun → <b>-er</b> · das-noun → <b>-es</b></td><td>ein groß<b>es</b> Problem · kein neu<b>es</b> Auto</td></tr><tr><td>4</td><td>anything left (der · das · die · eine)</td><td><b>-e</b></td><td>der alt<b>e</b> Mann · eine klein<b>e</b> Wohnung</td></tr></table><b>die = feminine or plural?</b> Plural if the noun ends in -n/-en/-er/-s, or its singular is der/das, or the verb is sind/haben.',q:[
+ ['Ich habe eine ___ Wohnung. (klein)',['kleine','kleinen','kleiner'],'eine → rest → -e'],
+ ['Das ist ein ___ Problem. (groß)',['großes','große','großer'],'bare ein + das-word → -es'],
+ ['Wir wohnen in einem ___ Haus. (alt)',['alten','altes','altem'],'einem ends in -m → -en'],
+ ['Ich suche einen ___ Job. (gut)',['guten','guter','gute'],'einen ends in -n → -en'],
+ ['Der ___ Mann ist mein Nachbar. (alt)',['alte','alten','alter'],'der → rest → -e'],
+ ['___ Kaffee ist teuer. (frisch)',['Frischer','Frische','Frischen'],'nothing before, der Kaffee → steal -er'],
+ ['Ich trinke gern ___ Tee. (heiß)',['heißen','heißer','heißes'],'nothing before, Akkusativ (den Tee) → steal -en'],
+ ['Die ___ Kinder spielen draußen. (klein)',['kleinen','kleine'],'plural with die → -en'],
+ ['Das Zimmer ist ___ . (hell)',['hell','helle','helles'],'after ist → no ending'],
+ ['Wir haben kein ___ Auto. (neu)',['neues','neue','neuen'],'bare kein + das-word → -es'],
+ ['Ich wohne in ___ Lage. (ruhig)',['ruhiger','ruhige','ruhigen'],'nothing before + Dativ (in) + die-noun → -er'],
+]},
+];
+const nav=document.getElementById('nav'),out=document.getElementById('out');
+const mk=arr=>arr.map(([q,opts,note])=>({q,opts,a:0,note}));
+const sets=t=>[t.q,...((window.EXTRA||{})[t.id]||[])];
+const items=t=>sets(t).flatMap(mk);
+T.forEach((t,n)=>{
+  const S=sets(t);
+  nav.insertAdjacentHTML('beforeend',`<a href="#${t.id}" data-b="${t.id}">${n+1} ${t.t}</a>`);
+  out.insertAdjacentHTML('beforeend',`<section class="block card" id="${t.id}"><div class="block-head"><h2>${n+1} · ${t.t}</h2><span class="pill">${S.length} sets</span></div>
+  <div class="rulebar"><b>🔑 Cheat code</b><br>${t.rule}<div style="margin-top:6px"><a href="index.html#gram">cheat sheet →</a></div></div>
+  <div class="tabs" id="tb-${t.id}"></div><div id="d-${t.id}"></div></section>`);
+  const tb=document.getElementById('tb-'+t.id);
+  const run=k=>{[...tb.children].forEach((b,j)=>b.classList.toggle('on',j===k));
+    mcq(document.getElementById('d-'+t.id),mk(S[k]),{id:k?`${t.id}-${k+1}`:t.id,topic:'Grammar: '+t.t,title:`${t.t} · Set ${k+1}`});};
+  S.forEach((set,k)=>{const b=document.createElement('button');const bs=DH.blockState?DH.blockState('drills',k?`${t.id}-${k+1}`:t.id):null;
+    b.textContent=`Set ${k+1} (${set.length})`+(bs&&bs.best!=null?` · ${bs.best}%`:'');b.onclick=()=>run(k);tb.append(b);});
+  run(0);
+});
+nav.insertAdjacentHTML('beforeend','<a href="#exam" data-b="exam">🏁 Exam</a>');
+const sb=document.getElementById('newExam');
+sb.onclick=()=>{if(sb.dataset.on&&!confirm('Start a new exam with new questions?'))return;sb.dataset.on=1;sb.textContent='↻ New exam';sb.classList.remove('primary');
+  const pick=T.flatMap(t=>shuffle(items(t)).slice(0,3));
+  mcq(document.getElementById('d-exam'),shuffle(pick),{id:'exam',topic:'Grammar exam',title:'Grammar exam'});};
+DH.navTicks&&DH.navTicks();
+</script>
+</body></html>

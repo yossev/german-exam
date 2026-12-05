@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock Klausur · L11–14</title><link rel="stylesheet" href="assets/core.css">
+<style>#timer{font-variant-numeric:tabular-nums;font-size:22px;font-weight:800}
+.examnote{font-size:13px;color:var(--muted);margin:-4px 0 8px}</style></head>
+<body data-day="day6">
+<div class="wrap">
+<header class="top"><a class="brand" href="index.html">← STUDY HUB</a><span class="pill">Fri 4.12. · 90 min</span></header>
+<h1>Mock Klausur — Lektion 11 bis 14</h1>
+<p class="sub">Like the real exam: all lessons mixed, instructions in German, no cheat boxes. Read every Aufgabenstellung twice and underline the key words.</p>
+
+<div class="card" style="border:2px solid var(--accent)">
+  <div class="block-head"><div><h2>Exam mode</h2>
+  <p class="small" style="margin:0">Start the timer, work top to bottom, <b>no 💡 Solve</b> and no looking at other pages. Check each task when you finish it.</p></div>
+  <div class="row" style="align-items:center"><span id="timer">90:00</span><button class="primary" id="tStart">▶ Start timer</button><button id="tReset">Reset mock</button></div></div>
+  <table class="t small" style="margin-top:10px">
+    <tr><th>Teil</th><th>What</th><th>Suggested time</th></tr>
+    <tr><td>A</td><td>Grammatik (6 tasks)</td><td>35 min</td></tr>
+    <tr><td>B</td><td>Wortschatz</td><td>10 min</td></tr>
+    <tr><td>C</td><td>Hören</td><td>10 min</td></tr>
+    <tr><td>D</td><td>Lesen</td><td>10 min</td></tr>
+    <tr><td>E</td><td>Schreiben</td><td>25 min</td></tr>
+  </table>
+</div>
+
+<nav class="nav">
+  <a href="#A" data-b="m-perf,m-praet,m-ns,m-ns2,m-dat,m-ord,m-k2,m-adj">A Grammatik</a>
+  <a href="#B" data-b="m-wort">B Wortschatz</a>
+  <a href="#C" data-b="m-hoer">C Hören</a>
+  <a href="#D" data-b="m-lesen">D Lesen</a>
+  <a href="#E" data-b="">E Schreiben</a>
+  <a href="#R" data-b="">Result</a>
+</nav>
+
+<!-- ============ A ============ -->
+<section class="block card" id="A">
+  <div class="block-head"><h2>Teil A · Grammatik</h2><span class="pill">35 min</span></div>
+
+  <h3>A1 · Ergänzen Sie <u>haben</u> oder <u>sein</u> und das <u>Partizip II</u>.</h3>
+  <p class="examnote">Fill in hat/ist + the ge-word. The infinitive is in brackets.</p>
+  <div id="m-perf"></div>
+
+  <h3>A2 · Ergänzen Sie die Verben im <u>Präteritum</u>.</h3>
+  <div id="m-praet"></div>
+
+  <h3>A3 · Verbinden Sie die Sätze mit dem <u>Wort in Klammern</u>.</h3>
+  <p class="examnote">Tap the words in the right order.</p>
+  <div id="m-ns"></div>
+
+  <h3>A4 · Welches Wort passt? Kreuzen Sie an.</h3>
+  <div id="m-ns2"></div>
+
+  <h3>A5 · Ergänzen Sie den <u>Artikel im Dativ oder Akkusativ</u> oder das <u>Personalpronomen</u>.</h3>
+  <div id="m-dat"></div>
+  <h3>A6 · Welcher Satz ist richtig?</h3>
+  <div id="m-ord"></div>
+
+  <h3>A7 · Formulieren Sie die Sätze <u>höflich</u> (Konjunktiv II).</h3>
+  <p class="examnote">Type only the polite verb.</p>
+  <div id="m-k2"></div>
+
+  <h3>A8 · Ergänzen Sie die <u>Adjektivendungen</u>.</h3>
+  <p class="examnote">Type only the ending (e, en, er, es, em).</p>
+  <div id="m-adj"></div>
+</section>
+
+<!-- ============ B ============ -->
+<section class="block card" id="B">
+  <div class="block-head"><h2>Teil B · Wortschatz</h2><span class="pill">10 min</span></div>
+  <h3>Was passt? Kreuzen Sie an.</h3>
+  <div id="m-wort"></div>
+</section>
+
+<!-- ============ C ============ -->
+<section class="block card" id="C">
+  <div class="block-head"><h2>Teil C · Hören</h2><span class="pill">10 min</span></div>
+  <h3>Britta und Joris sprechen über das Kursprogramm der Uni. Sie hören das Gespräch <u>zweimal</u>. Richtig oder falsch?</h3>
+  <p class="examnote">Read the sentences first (1 min), then listen twice. No pausing: that's exam style.</p>
+  <div id="a-37"></div>
+  <div id="m-hoer"></div>
+</section>
+
+<!-- ============ D ============ -->
+<section class="block card" id="D">
+  <div class="block-head"><h2>Teil D · Lesen</h2><span class="pill">10 min</span></div>
+  <h3>Lesen Sie die E-Mail. Richtig oder falsch?</h3>
+  <div class="reading">
+  <p>Liebe Lena,</p>
+  <p>wie geht es dir? Ich habe tolle Neuigkeiten: Ich bin letzten Monat nach Leipzig umgezogen! Ich habe eine kleine Wohnung im Stadtteil Plagwitz gefunden. Sie liegt im dritten Stock und hat einen sonnigen Balkon. Leider gibt es keinen Aufzug. Die Kaltmiete ist nicht so hoch, nur 420 Euro, aber die Nebenkosten sind 150 Euro.</p>
+  <p>Am Anfang war alles ein bisschen schwer, weil ich hier keine Freunde hatte. Aber meine Nachbarin, Frau Schulz, ist sehr nett. Sie hat mir beim Umzug geholfen und mir die Stadt gezeigt.</p>
+  <p>Im Oktober beginne ich eine Ausbildung als Mechatroniker. Ich finde, dass eine duale Ausbildung gut zu mir passt, denn ich arbeite gern praktisch und verdiene schon Geld.</p>
+  <p>Hättest du im Dezember Zeit? Wenn du mich besuchst, zeige ich dir die Stadt. Du könntest bei mir schlafen – mein Sofa ist ganz bequem!</p>
+  <p>Viele Grüße<br>Jonas</p>
+  </div>
+  <div id="m-lesen"></div>
+</section>
+
+<!-- ============ E ============ -->
+<section class="block card" id="E">
+  <div class="block-head"><h2>Teil E · Schreiben</h2><span class="pill">25 min</span></div>
+  <p class="examnote">Do Task A (formal). Task B is extra practice if you have time later. When you're done: 📋 Copy for Claude → paste it in the chat and I correct it.</p>
+  <div class="tabs" id="wTabs"></div>
+  <div id="wTask"></div>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section class="block card" id="R">
+  <div class="block-head"><h2>Result</h2></div>
+  <p class="small muted">Fills in as you check each task. Writing is not counted here: I mark that one.</p>
+  <div id="result"></div>
+</section>
+</div>
+
+<script src="assets/core.js"></script>
+<script>
+const {h,shuffle,typed,mcq,builder,gaps,matrix,audioEl,AUDIO,state,save}=DH;
+const $=id=>document.getElementById(id);
+const RF=['richtig','falsch'];
+const T='Mock Klausur';
+
+/* ---------- TIMER ---------- */
+(()=>{const K='mockEnd';let iv;const el=$('timer');
+  const show=()=>{const end=state[K];if(!end){el.textContent='90:00';return;}const ms=end-Date.now();
+    if(ms<=0){el.textContent='00:00 ⏰';el.style.color='var(--bad)';clearInterval(iv);return;}
+    const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');};
+  const run=()=>{clearInterval(iv);iv=setInterval(show,1000);show();$('tStart').textContent='⏱ Running';};
+  $('tStart').onclick=()=>{if(!state[K]){state[K]=Date.now()+90*60000;save();}run();};
+  if(state[K])run();
+  $('tReset').onclick=()=>{if(!confirm('Reset the whole mock (timer + all answers)?'))return;
+    delete state[K];Object.keys(state.blocks).filter(k=>k.startsWith('day6:')).forEach(k=>delete state.blocks[k]);
+    if(state.inp)Object.keys(state.inp).filter(k=>k.startsWith('day6')).forEach(k=>delete state.inp[k]);save();location.reload();};
+})();
+
+/* ---------- A GRAMMATIK ---------- */
+const G=(el,t,o)=>gaps(el,t.replace(/\n/g,'<br>'),o);
+G($('m-perf'),`1. Gestern [[bin]] ich sehr früh [[aufgestanden]]. (aufstehen)
+2. Wir [[haben]] am Wochenende viel [[gelernt]]. (lernen)
+3. Mein Bruder [[ist]] letztes Jahr nach München [[umgezogen]]. (umziehen)
+4. [[Hast]] du die Aufgabe [[verstanden]]? (verstehen)
+5. Sie [[haben]] drei Jahre in Köln [[gewohnt]]. (wohnen)
+6. Ich [[bin]] zwei Wochen in Italien [[geblieben]]. (bleiben)
+7. Er [[hat]] mir zum Geburtstag ein Buch [[geschenkt]]. (schenken)
+8. Was [[ist]] denn [[passiert]]? (passieren)`,{id:'m-perf',topic:T+': Perfekt'});
+G($('m-praet'),`1. Letztes Jahr [[war]] ich in Berlin. (sein)
+2. Als Kind [[hatte]] ich einen Hund. (haben)
+3. Wir [[mussten]] gestern lange arbeiten. (müssen)
+4. [[Konntest]] du die Hausaufgaben machen? (können)
+5. Meine Eltern [[wollten]] nicht umziehen. (wollen)
+6. Ihr [[wart]] gestern nicht im Kurs. (sein)`,{id:'m-praet',topic:T+': Präteritum'});
+builder($('m-ns'),[
+ {q:'Ich lerne Deutsch. Ich will in Deutschland studieren. <small>(weil)</small>',a:['Ich lerne Deutsch, weil ich in Deutschland studieren will.']},
+ {q:'Ich glaube. Die Prüfung ist nicht so schwer. <small>(dass)</small>',a:['Ich glaube, dass die Prüfung nicht so schwer ist.']},
+ {q:'Ich habe Zeit. Ich besuche dich. <small>(Beginnen Sie mit <b>Wenn</b>.)</small>',a:['Wenn ich Zeit habe, besuche ich dich.']},
+ {q:'Sie bleibt zu Hause. Sie ist krank. <small>(weil)</small>',a:['Sie bleibt zu Hause, weil sie krank ist.']},
+ {q:'Er sagt. Er hat eine Wohnung gefunden. <small>(dass)</small>',a:['Er sagt, dass er eine Wohnung gefunden hat.']},
+],{id:'m-ns',topic:T+': Nebensätze',shuffle:false});
+mcq($('m-ns2'),[
+ {q:'___ es morgen regnet, bleiben wir zu Hause.',opts:['Wenn','Wann','Dass'],a:0},
+ {q:'Ich komme heute nicht, ___ ich muss arbeiten.',opts:['denn','weil','dass'],a:0,note:'“ich muss” = verb 2nd → denn'},
+ {q:'Weißt du, ___ der Kurs beginnt?',opts:['wann','wenn','dass'],a:0,note:'a question about time → wann'},
+ {q:'Es ist wichtig, ___ man jeden Tag übt.',opts:['dass','weil','wenn'],a:0},
+].map(x=>Object.assign(x,{keep:true})),{id:'m-ns2',topic:T+': Nebensätze',shuffle:false});
+G($('m-dat'),`1. Ich helfe [[dem]] Mann. (der Mann)
+2. Das Kleid gefällt [[der]] Frau. (die Frau)
+3. Wir danken [[den]] Kindern. (die Kinder)
+4. Ich kaufe [[den]] Ring. (der Ring)
+5. Kannst du [[mir]] bitte helfen? (ich)
+6. Ich sehe [[ihn]] morgen. (er)
+7. Ich schenke [[ihr]] ein Buch. (sie = she)
+8. Wie geht es [[Ihnen]], Frau Weber? (Sie)`,{id:'m-dat',topic:T+': Dativ/Akkusativ'});
+mcq($('m-ord'),[
+ {q:'1.',opts:['Ich gebe es ihm.','Ich gebe ihm es.'],a:0,note:'2 short words → thing first'},
+ {q:'2.',opts:['Ich zeige ihr das Foto.','Ich zeige das Foto ihr.'],a:0,note:'short word first'},
+ {q:'3.',opts:['Wir schenken der Oma einen Schal.','Wir schenken einen Schal die Oma.'],a:0,note:'2 nouns → person (Dativ) first'},
+].map(x=>Object.assign(x,{keep:true})),{id:'m-ord',topic:T+': Wortstellung',shuffle:false});
+typed($('m-k2'),[
+ {q:'Haben Sie einen Moment Zeit? → ___ Sie einen Moment Zeit?',a:['Hätten']},
+ {q:'Können Sie mir helfen? → ___ Sie mir helfen?',a:['Könnten']},
+ {q:'Ist das möglich? → ___ das möglich?',a:['Wäre']},
+ {q:'Ich will ein Wasser. → Ich ___ gern ein Wasser.',a:['hätte']},
+ {q:'Warten Sie bitte! → ___ Sie bitte warten?',a:['Würden','Könnten']},
+],{id:'m-k2',topic:T+': Konjunktiv II',shuffle:false,requeue:false,title:'Höflich'});
+G($('m-adj'),`1. Der groß[[e]] Garten gefällt mir.
+2. Ehrenfeld ist ein ruhig[[er]] Stadtteil.
+3. Ich koche gern mit dem neu[[en]] Herd.
+4. Wir wohnen in einem schön[[en]] Viertel.
+5. Ich suche eine hell[[e]] Wohnung.
+6. Die Wohnung hat einen klein[[en]] Balkon.
+7. Hier gibt es keine alt[[en]] Häuser.
+8. Sonnig[[es]] Apartment zu vermieten!
+9. Wohnzimmer mit hell[[em]] Parkettfußboden.
+10. Die Wohnung liegt in ruhig[[er]] Lage.
+11. Ich mag die nett[[en]] Nachbarn.
+12. Das ist ein schön[[es]] Haus.`,{id:'m-adj',topic:T+': Adjektivendungen'});
+
+/* ---------- B WORTSCHATZ ---------- */
+mcq($('m-wort'),[
+ {q:'___ Ausbildung',opts:['der','die','das'],a:1},
+ {q:'___ Stadtviertel',opts:['der','die','das'],a:2},
+ {q:'___ Gutschein',opts:['der','die','das'],a:0},
+ {q:'___ Aufzug',opts:['der','die','das'],a:0},
+ {q:'Die Kaution ist …',opts:['Geld, das man am Anfang für eine Wohnung bezahlt (deposit).','die Miete ohne Nebenkosten.','ein Termin für die Wohnung.'],a:0},
+ {q:'Nach dem Gymnasium hat man …',opts:['das Abitur.','die Grundschule.','den Hauptschulabschluss.'],a:0},
+ {q:'Die Wohnung ist direkt unter dem Dach. Sie ist im …',opts:['Dachgeschoss.','Erdgeschoss.','Keller.'],a:0},
+ {q:'Ein Schnäppchen ist …',opts:['etwas sehr Günstiges.','ein teures Geschenk.','ein kleines Geschäft.'],a:0},
+ {q:'Das Gegenteil von „hoch“ (die Miete ist hoch):',opts:['niedrig','ruhig','zentral'],a:0},
+ {q:'jährlich = …',opts:['jedes Jahr','jeden Tag','jede Woche'],a:0},
+].map(x=>Object.assign(x,{keep:true})),{id:'m-wort',topic:T+': Wortschatz',shuffle:false});
+
+/* ---------- C HÖREN ---------- */
+$('a-37').append(audioEl(AUDIO.kb(37),'Kursbuch Track 37'));
+matrix($('m-hoer'),[
+ {q:'1. Die Vorlesung war langweilig.',a:[0]},
+ {q:'2. Joris war im letzten Semester im Malatelier.',a:[0]},
+ {q:'3. Das Malatelier ist am Samstagvormittag.',a:[1]},
+ {q:'4. Britta möchte zuerst lieber zum Lachyoga.',a:[0]},
+ {q:'5. Joris findet Yoga super.',a:[1]},
+ {q:'6. Maike ist die Leiterin vom Malatelier.',a:[0]},
+ {q:'7. Joris sagt, er ist ein Künstler.',a:[1]},
+ {q:'8. Britta und Joris treffen sich um halb sieben.',a:[1]},
+ {q:'9. Sie treffen sich am Königsplatz.',a:[0]},
+],{cols:RF,single:true,id:'m-hoer',topic:T+': Hören',note:'3: am <b>Freitagabend</b>. 5: “Yoga ist nicht so mein Ding”. 7: “Ich bin auch <b>kein</b> Künstler”. 8: Joris can\'t at 6:30 → <b>um sieben</b>.'});
+
+/* ---------- D LESEN ---------- */
+matrix($('m-lesen'),[
+ {q:'1. Jonas wohnt schon lange in Leipzig.',a:[1]},
+ {q:'2. Die Wohnung hat einen Balkon.',a:[0]},
+ {q:'3. Im Haus gibt es einen Aufzug.',a:[1]},
+ {q:'4. Jonas bezahlt zusammen 570 Euro für die Wohnung.',a:[0]},
+ {q:'5. Frau Schulz hat Jonas beim Umzug geholfen.',a:[0]},
+ {q:'6. Jonas studiert ab Oktober an der Universität.',a:[1]},
+ {q:'7. In der Ausbildung bekommt Jonas schon Geld.',a:[0]},
+ {q:'8. Lena soll im Dezember im Hotel schlafen.',a:[1]},
+],{cols:RF,single:true,id:'m-lesen',topic:T+': Lesen',note:'1: <b>letzten Monat</b> umgezogen. 4: 420 + 150 = 570. 6: Ausbildung, not Uni. 8: she can sleep on his sofa.'});
+
+/* ---------- E SCHREIBEN ---------- */
+const TASKS=[
+ {id:'w-formal',tab:'Task A · formal',kind:'formal',
+  task:`<b>Sie haben diese Anzeige gelesen:</b><div class="reading small" style="margin:8px 0"><b>Helle 2-Zimmer-Wohnung, 52 m²</b>, 3. OG, großer Balkon, 650 € warm, frei ab 1. Januar. Kontakt: Herr Wagner</div>
+   Schreiben Sie eine E-Mail an Herrn Wagner. Schreiben Sie zu <b>allen</b> Punkten:<ul><li>Warum schreiben Sie? Stellen Sie sich kurz vor.</li><li>Warum suchen Sie eine neue Wohnung? (weil …)</li><li>Stellen Sie zwei Fragen zur Wohnung.</li><li>Schlagen Sie einen Termin für eine Besichtigung vor.</li></ul>Schreiben Sie ca. 70–90 Wörter. Vergessen Sie nicht Anrede und Gruß.`,
+  check:['Sehr geehrter Herr Wagner,','Next line starts with a small letter','Why you write + 1–2 sentences about you','A weil-sentence (verb LAST)','2 questions about the flat','A date + time for a viewing','At least 2 polite forms (hätte / wäre / könnte / würde)','At least 2 adjectives with endings','Sie / Ihnen / Ihr with capital letter','Mit freundlichen Grüßen + name','70–90 words'],
+  model:`Sehr geehrter Herr Wagner,<br><br>ich habe Ihre Anzeige gelesen und interessiere mich sehr für die helle 2-Zimmer-Wohnung. Ich heiße Alex, bin 22 Jahre alt und studiere an der TU Darmstadt.<br><br>Ich suche eine neue Wohnung, weil mein Zimmer im Studentenwohnheim zu klein ist.<br><br>Ich hätte noch zwei Fragen: Gibt es eine Einbauküche? Und wie hoch ist die Kaution?<br><br>Könnte ich die Wohnung nächste Woche besichtigen? Wäre Dienstag um 17 Uhr für Sie möglich?<br><br>Vielen Dank für Ihre Antwort.<br><br>Mit freundlichen Grüßen<br>[Ihr Name]`},
+ {id:'w-informal',tab:'Task B · informal',kind:'informal',
+  task:`<b>Sie sind letzten Monat umgezogen. Ihr Freund Tim kennt die neue Wohnung noch nicht.</b><br>Schreiben Sie Tim eine E-Mail. Schreiben Sie zu <b>allen</b> Punkten:<ul><li>Wann und warum sind Sie umgezogen?</li><li>Wie ist die neue Wohnung?</li><li>Was gefällt Ihnen im Stadtviertel (nicht)?</li><li>Laden Sie Tim ein.</li></ul>Schreiben Sie ca. 70–90 Wörter.`,
+  check:['Lieber Tim, / Hallo Tim,','Next line starts with a small letter','Perfekt with sein: ich bin … umgezogen','A weil-sentence (verb LAST)','At least 3 adjectives with endings (eine helle Wohnung …)','Gefällt mir / gefällt mir nicht','An invitation (Hättest du am … Zeit? / Wenn du Zeit hast, …)','Viele Grüße / Liebe Grüße + name','70–90 words'],
+  model:`Lieber Tim,<br><br>wie geht es dir? Ich habe Neuigkeiten: Letzten Monat bin ich umgezogen, weil meine alte Wohnung zu teuer war.<br><br>Jetzt wohne ich in einer kleinen, hellen Wohnung im zweiten Stock. Sie hat einen sonnigen Balkon und eine moderne Einbauküche.<br><br>Das Stadtviertel gefällt mir sehr gut. Es gibt einen großen Park und gute Einkaufsmöglichkeiten. Nur der Verkehr ist ein bisschen laut.<br><br>Hättest du am Samstag Zeit? Dann koche ich für uns und zeige dir alles.<br><br>Viele Grüße<br>[Ihr Name]`},
+];
+function writeTask(t){const box=$('wTask');box.innerHTML='';const inp=state.inp=state.inp||{};const K='day6:'+t.id;const ck=state.check=state.check||{};
+  const ta=h('textarea',{class:'write',spellcheck:'false',placeholder:'Write your email here… (it saves automatically)'});ta.value=(inp[K]||[''])[0]||'';
+  const wc=h('span',{class:'pill'},'0 words');const upd=()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+' words';wc.className='pill '+(n>=70&&n<=100?'ok':'');};
+  ta.addEventListener('input',()=>{inp[K]=[ta.value];save();upd();});upd();
+  const list=h('div',{class:'small'});t.check.forEach((c,i)=>{const id=t.id+i,cb=h('input',{type:'checkbox',id});cb.checked=!!ck[K+i];cb.onchange=()=>{ck[K+i]=cb.checked;save();};
+    list.append(h('div',{style:'padding:3px 0'},cb,' ',h('label',{for:id},c)));});
+  const fb=h('span',{class:'small muted'});
+  const copy=h('button',{class:'primary'},'📋 Copy for Claude');copy.onclick=async()=>{const txt=`Please correct my German email (mock exam) line by line, give me a rough score, and add my mistakes to the Fehlerheft.\n\nTASK (${t.kind}): ${t.task.replace(/<li>/g,'\n- ').replace(/<[^>]+>/g,' ').replace(/[ \t]+/g,' ').trim()}\n\nMY EMAIL:\n${ta.value}`;
+    try{await navigator.clipboard.writeText(txt);fb.textContent='Copied ✓ Now paste it in the chat.';}catch(e){const tmp=h('textarea');tmp.value=txt;document.body.append(tmp);tmp.select();document.execCommand('copy');tmp.remove();fb.textContent='Copied ✓ Now paste it in the chat.';}};
+  const clr=h('button',{},'Clear');clr.onclick=()=>{if(confirm('Delete your text for this task?')){ta.value='';inp[K]=[''];save();upd();}};
+  box.append(h('div',{class:'tip',html:t.task}),h('div',{class:'row',style:'justify-content:space-between;margin:6px 0'},h('b',{},'Your email'),wc),ta,
+    h('div',{class:'row',style:'margin-top:8px;align-items:center'},copy,clr,fb),
+    h('h3',{},'Before you send: checklist'),list,
+    h('details',{style:'margin-top:12px'},h('summary',{},h('b',{},'Show a model answer'),' ',h('span',{class:'muted small'},'(only after you wrote yours!)')),h('div',{class:'reading',html:t.model})));}
+const wt=$('wTabs');TASKS.forEach((t,i)=>{const b=h('button',{},t.tab);b.onclick=()=>{[...wt.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');writeTask(t);};wt.append(b);if(i===0)b.click();});
+
+/* ---------- RESULT ---------- */
+const PARTS=[['A1 Perfekt','m-perf',16],['A2 Präteritum','m-praet',6],['A3 Nebensätze','m-ns',5],['A4 weil/dass/wenn/wann','m-ns2',4],['A5 Dativ/Akkusativ','m-dat',8],['A6 Wortstellung','m-ord',3],['A7 Konjunktiv II','m-k2',5],['A8 Adjektive','m-adj',12],['B Wortschatz','m-wort',10],['C Hören','m-hoer',9],['D Lesen','m-lesen',8]];
+function result(){const box=$('result');box.innerHTML='';let got=0,max=0,doneN=0;
+  const tb=h('table',{class:'t small'},h('tr',{},h('th',{},'Task'),h('th',{},'Points'),h('th',{},'')));
+  PARTS.forEach(([n,id,pts])=>{const b=DH.blockState('day6',id);max+=pts;
+    if(b){doneN++;const p=Math.round(pts*b.last/100);got+=p;tb.append(h('tr',{},h('td',{},n),h('td',{},`${p} / ${pts}`),h('td',{},b.last>=70?'✅':'🔁 retry')));}
+    else tb.append(h('tr',{},h('td',{},n),h('td',{class:'muted'},`– / ${pts}`),h('td',{class:'muted'},'not checked yet')));});
+  const pct=max?Math.round(got/max*100):0;
+  box.append(h('div',{class:'rule'},h('b',{},`${got} / ${max} points (${pct}%)`),doneN<PARTS.length?h('span',{class:'muted small'},` · ${doneN} of ${PARTS.length} tasks checked`):'',
+    doneN===PARTS.length?h('div',{class:'small'},pct>=80?'Strong. You are ready. 💪':pct>=60?'Solid pass level. Fix the 🔁 tasks and you are fine.':'Retry the 🔁 tasks, then do Retry my mistakes on the hub.'):''),tb);}
+document.addEventListener('dh:done',()=>setTimeout(result));result();
+</script>
+</body></html>

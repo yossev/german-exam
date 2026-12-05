@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pomodoro</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#2b1d2f;color:#ffe8c2;font-family:"Press Start 2P",monospace;image-rendering:pixelated}
+.box{background:#4a2f45;border:6px solid #ffe8c2;box-shadow:8px 8px 0 #160d18;padding:28px;text-align:center}
+#t{font-size:48px;margin:18px 0;text-shadow:4px 4px 0 #160d18}
+button{font:inherit;font-size:11px;background:#e07a5f;color:#ffe8c2;border:4px solid #ffe8c2;box-shadow:4px 4px 0 #160d18;padding:10px;margin:4px;cursor:pointer}
+button:active{transform:translate(4px,4px);box-shadow:none}
+#m{font-size:11px;color:#f2cc8f}
+@keyframes s{50%{transform:translateY(-3px)}}.st{animation:s 1.2s steps(2) infinite}
+</style></head><body><div class="box">
+<svg width="96" height="96" viewBox="0 0 12 12" shape-rendering="crispEdges">
+<g class="st" fill="#ffe8c2" opacity=".6"><rect x="4" y="0" width="1" height="2"/><rect x="7" y="1" width="1" height="2"/></g>
+<rect x="2" y="4" width="7" height="6" fill="#81b29a"/><rect x="3" y="5" width="5" height="1" fill="#a8d5ba"/>
+<rect x="9" y="5" width="2" height="1" fill="#81b29a"/><rect x="10" y="6" width="1" height="2" fill="#81b29a"/><rect x="9" y="8" width="2" height="1" fill="#81b29a"/>
+<rect x="1" y="10" width="9" height="1" fill="#f2cc8f"/></svg>
+<div id="m">FOCUS</div><div id="t">25:00</div>
+<button onclick="go()">START</button><button onclick="clearInterval(i);i=0">PAUSE</button><button onclick="set(f)">RESET</button>
+<div id="m2" style="font-size:9px;margin-top:14px;opacity:.7">ROUND 1</div></div>
+<script>
+let f=1,s=1500,i=0,r=1;const T=document.getElementById('t'),M=document.getElementById('m');
+function show(){const v=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');T.textContent=v;document.title=v+(f?' focus':' break');}
+function set(x){clearInterval(i);i=0;f=x;s=f?1500:(r%4?300:900);M.textContent=f?'FOCUS':'BREAK · TEA TIME';show();}
+function beep(){try{const a=new AudioContext();[0,.25,.5].forEach(d=>{const o=a.createOscillator();o.type='square';o.frequency.value=660;o.connect(a.destination);o.start(a.currentTime+d);o.stop(a.currentTime+d+.15);});}catch(e){}}
+function go(){if(i)return;i=setInterval(()=>{if(--s<0){beep();if(f)r++;else document.getElementById('m2').textContent='ROUND '+r;set(!f);go();}else show();},1000);}
+show();
+</script></body></html>

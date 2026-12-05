@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klausur Study Hub</title><link rel="stylesheet" href="assets/core.css"></head>
+<body data-day="hub" data-kbd="off">
+<div class="wrap">
+<header class="top"><span class="brand">KLAUSUR STUDY HUB · Kurs DaF A2 · L11–14</span><a class="btn" href="pomodoro.html" target="_blank">🍅 Pomodoro</a> <span class="pill" id="cd">…</span></header>
+<h1>Zwischenklausur — 5. Dezember</h1>
+<p class="sub">3 hours a day. One day page at a time. Every mistake you make anywhere gets saved to your <a href="#fehlerheft">Fehlerheft</a> below, and we kill it before Saturday.</p>
+
+<div class="card">
+  <h2>Your plan</h2>
+  <div id="days"></div>
+</div>
+
+<div class="card" id="brain" style="border:2px solid var(--accent)">
+  <h2>🧠 Exam brain <span class="muted small">(the 6 rules that give most of the points · read this Saturday morning)</span></h2>
+  <table class="t">
+    <tr><th>#</th><th>Rule</th><th>IF → THEN</th><th>Example</th></tr>
+    <tr><td>1</td><td><b>Verb spot</b></td><td>normal → verb <span class="v2">2nd</span><br>weil · dass · wenn · da → verb <span class="vend">LAST</span><br>starts with Wenn/Da → verb , verb</td><td>Ich <span class="v2">lerne</span>, weil ich Zeit <span class="vend">habe</span>.<br>Wenn ich Zeit <span class="vend">habe</span>, <span class="v2">lerne</span> ich.</td></tr>
+    <tr><td>2</td><td><b>Past</b></td><td>sein / haben / modal → 1 word: war · hatte · musste<br>everything else → hat/ist + ge-word<br>move or change → <b>ist</b>, else → <b>hat</b></td><td>Ich <b>war</b> krank.<br>Ich <b>bin</b> nach Berlin <b>umgezogen</b>.</td></tr>
+    <tr><td>3</td><td><b>Polite</b></td><td>hätte · wäre · könnte · würde<br>other verb at the end → würde, else → hätte</td><td><b>Könnten</b> Sie mir helfen?<br>Ich <b>hätte</b> gern einen Kaffee.</td></tr>
+    <tr><td>4</td><td><b>Dativ</b></td><td>person who gets / is helped → <span class="dat">dem · der · den…n</span><br>short: <span class="dat">mir · dir · ihm · ihr · Ihnen</span></td><td>Ich helfe <span class="dat">dem Mann</span>. · Das gefällt <span class="dat">mir</span>.</td></tr>
+    <tr><td>5</td><td><b>Adjective</b></td><td>der · das · die · eine → <b>-e</b><br>den · dem · Dativ · plural → <b>-en</b><br>ein + der-word → <b>-er</b> · ein + das-word → <b>-es</b></td><td>der groß<b>e</b> Garten · mit dem neu<b>en</b> Herd<br>ein ruhig<b>er</b> Stadtteil · ein schön<b>es</b> Viertel</td></tr>
+    <tr><td>6</td><td><b>Email</b></td><td>greeting, → next line <b>small</b> letter<br>formal: Sie · Ihnen · Ihr with a <b>capital</b><br>end: Mit freundlichen Grüßen / Viele Grüße</td><td>Sehr geehrte Frau Lenz,<br><b>i</b>ch habe Ihre Anzeige gelesen …</td></tr>
+  </table>
+  <div class="tip">Everything else is detail. A missed detail costs <b>one point</b>, not the exam.</div>
+</div>
+
+<div class="card" id="summaries">
+  <h2>Lecture summaries <span class="muted small">(3-min IF → THEN cheat sheets)</span></h2>
+  <div class="row"><a class="btn primary" href="summary13.html">Lektion 13 →</a><a class="btn primary" href="summary14.html">Lektion 14 →</a></div>
+  <div class="row" style="margin-top:10px"><a class="btn primary" href="grammar.html">🧭 All grammar (IF → THEN) →</a><a class="btn primary" href="vocab.html">🃏 All vocab card games →</a><a class="btn primary" href="drills.html">💪 Grammar mixes + grammar exam →</a><a class="btn primary" href="writing.html">✍️ All writing (Schreiben) →</a></div>
+</div>
+
+<div class="card" id="later">
+  <h2>Go back to <span class="muted small">(things to revisit before Saturday)</span></h2>
+  <div id="laterList"></div>
+  <div class="row" style="margin-top:8px"><input type="text" id="laterIn" placeholder="add something to revisit…" style="flex:1"><button id="laterAdd">Add</button></div>
+</div>
+
+<div class="card" id="wordbank">
+  <div class="block-head"><div><h2>Word bank</h2>
+  <p class="sub small" style="margin:0">Double-click any word on any page to save it here. Edit meanings right in the list.</p></div>
+  <div class="tabs" id="wbTabs"></div></div>
+  <div id="wbCards"></div>
+  <details style="margin-top:12px"><summary><b>All saved words</b> <span class="muted small" id="wbCount"></span></summary><div class="scroll"><table class="t small" id="wbList"></table></div></details>
+</div>
+
+<div class="card" id="fehlerheft">
+  <div class="block-head"><div><h2>Fehlerheft <span class="muted small">(mistake notebook)</span></h2>
+  <p class="sub small" style="margin:0">Every wrong answer from every page. Retry them until the list is boring.</p></div>
+  <div class="row"><button class="primary" id="retry">Retry my mistakes</button><button id="clear">Clear list</button></div></div>
+  <div id="retrybox"></div>
+  <div id="topics" class="row" style="margin:12px 0"></div>
+  <div class="scroll"><table class="t" id="misses"></table></div>
+</div>
+
+<div class="card">
+  <h2>What the teacher said will be on it</h2>
+  <ul>
+    <li>Lektionen <b>11 bis einschließlich 14</b> + the vocabulary of all four lessons + listening (Hörübungen)</li>
+    <li>Perfekt mit <b>sein</b> und <b>haben</b></li>
+    <li>Präteritum von <b>sein / haben</b> und den <b>Modalverben</b></li>
+    <li>Nebensätze mit <b>weil / dass / wenn</b></li>
+    <li><b>Akkusativ- und Dativergänzungen</b> im Satz</li>
+    <li><b>Konjunktiv II</b> von haben / sein / können / werden</li>
+    <li><b>Adjektivdeklination</b> mit bestimmtem / unbestimmtem Artikel und ohne Artikel</li>
+  </ul>
+  <div class="rule"><b>Her two warnings:</b> (1) Read every Aufgabenstellung carefully and <u>underline the key words</u>. (2) Normal sentence: verb in the <span class="v2">2nd spot</span>. After weil / dass / wenn: verb goes <span class="vend">last</span>.</div>
+</div>
+
+<div class="card">
+  <h2>Exam-day checklist · Sat 5.12.</h2>
+  <div id="check"></div>
+</div>
+</div>
+<script src="assets/core.js"></script>
+<script>
+const {h,state,save}=DH;
+const DAYS=[
+ {id:'day1',date:'Sun 29.11.',title:'Lektion 11 — Perfekt · Präteritum · Wortschatz',topics:'Partizip II (all 9 patterns), haben vs. sein, Präteritum of sein/haben/Modalverben, Satzbau, L11 vocab, listening, reading',file:'day1.html',
+  blocks:['p-sort','p-drill','p-hs','p-story','p-build','p-l12','p-listen','pr-grid','pr-gaps','pr-lilli','pr-listen','pr-build','pr-use','v-cards','v-art','v-pl','v-mean','v-colloc','v-phr','r-malika-h','r-malika','r-weng','r-kurz','r-amara-t','r-amara','test']},
+ {id:'day4',date:'Tue 1.12.',title:'Lektion 14 — weil · da · dass · wenn',topics:'verb last after weil/da/dass/wenn, “verb , verb”, denn vs. weil, werden + Beruf, Schulsystem vocab, listening, reading',file:'day4.html',
+  blocks:['n-pick','n-build','n-match','n-join','n-wenn','n-dass','n-werden','h-2a','h-2b','h-4a','h-wb','v-cards','v-art','v-pl','v-mean','v-lich','test']},
+ {id:'day3',date:'Wed 2.12.',title:'Rest of L11 + Lektion 13 — Konjunktiv II · Dativ · Pronomen',topics:'finish Day 1 (Präteritum, Hören, vocab), then hätte/wäre/könnte/würde, Dativ verbs, mir/dir/ihm…, word order with 2 objects, L13 vocab, email writing',file:'day3.html',
+  blocks:['k-grid','k-pick','k-swap','k-gaps','k-hoer','d-art','d-end','d-verbs','d-sent','p-grid','p-gaps','p-pick','o-pick','o-build','o-pron','o-both','h-shops','h-floor','h-ebook','h-ebook2','h-berat','h-tel','h-tel2','v-cards','v-art','v-pl','v-mean','test']},
+ {id:'day2',date:'Thu 3.12.',title:'Lektion 12 — Adjektivdeklination · Wohnen',topics:'adjective endings after der / ein / no article, Wohnungsanzeigen, L12 vocab, listening, email to a landlord',file:'day2.html',
+  blocks:['g-der','c2a','c2b','g-ein','a3b','a3c','a3d','g-null','b5a','b5b','mix','h-17','h-18','h-19','v-cards','v-art','v-train','v-comp','v-mean','r-forum','r-anz','test']},
+ {id:'day6',date:'Fri 4.12.',title:'Mock Klausur',topics:'full timed mock exam (90 min) in the teacher’s instruction style, then fix every error',file:'day6.html',
+  blocks:['m-perf','m-praet','m-ns','m-ns2','m-dat','m-ord','m-k2','m-adj','m-wort','m-hoer','m-lesen']},
+];
+function pct(d){if(!d.blocks)return null;const n=d.blocks.filter(b=>{const s=state.blocks[d.id+':'+b];return s&&s.best>=70}).length;return Math.round(n/d.blocks.length*100);}
+const days=document.getElementById('days');
+DAYS.forEach(d=>{const p=pct(d);const row=h('div',{style:'display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap'},
+  h('div',{style:'flex:1;min-width:240px'},h('div',{class:'small muted'},d.date),h('div',{style:'font-weight:700'},d.title),h('div',{class:'small muted'},d.topics)),
+  d.file?h('div',{class:'row'},h('span',{class:'pill '+(p===100?'ok':'')},p+'% done'),h('a',{class:'btn primary',href:d.file},p?'Continue →':'Start →'))
+        :h('span',{class:'pill gray'},'built the evening before'));days.append(row);});
+// countdown
+function cd(){const t=new Date('2026-12-05T10:25:00');const ms=t-new Date();const el=document.getElementById('cd');
+  if(ms<=0){el.textContent='Exam day — viel Erfolg!';return;}const d=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5);el.textContent=`${d} days ${hh} h until 10:25 on 5.12.`;}
+cd();setInterval(cd,60000);
+
+// go back to
+if(!state.later){state.later=[
+  {t:'L13 · 3 mir / dir / ihm — hooks: him→ihm, her→ihr, “gefällt mir”, “geht’s dir?”, “geht es Ihnen?”',href:'day3.html#pron'},
+  {t:'Noun = person / thing / place / animal. In German it always starts with a Capital letter. ihm / ihr / mir replace a noun.'}];save();}
+function renderLater(){const L=document.getElementById('laterList');L.innerHTML='';
+  if(!state.later.length){L.append(h('p',{class:'muted small'},'Nothing left to revisit 🎉'));return;}
+  state.later.forEach((x,i)=>{const cb=h('input',{type:'checkbox'});cb.checked=!!x.done;cb.onchange=()=>{x.done=cb.checked;save();renderLater();};
+    const del=h('button',{class:'small'},'✕');del.onclick=()=>{state.later.splice(i,1);save();renderLater();};
+    const txt=h('span',{style:'flex:1'+(x.done?';text-decoration:line-through;opacity:.5':'')},x.t);
+    L.append(h('div',{style:'display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)'},cb,txt,x.href?h('a',{class:'btn small',href:x.href},'Open'):null,del));});}
+document.getElementById('laterAdd').onclick=()=>{const i=document.getElementById('laterIn');const t=i.value.trim();if(!t)return;state.later.push({t});save();i.value='';renderLater();};
+document.getElementById('laterIn').onkeydown=e=>{if(e.key==='Enter')document.getElementById('laterAdd').click();};
+renderLater();
+// word bank
+function renderBank(){const B=state.bank||[];const L=document.getElementById('wbList'),C=document.getElementById('wbCards'),T=document.getElementById('wbTabs');
+  document.getElementById('wbCount').textContent=`(${B.length})`;L.innerHTML='';T.innerHTML='';
+  if(!B.length){C.innerHTML='<p class="muted small">Nothing saved yet. Open a day page and double-click a word.</p>';return;}
+  [['German → English',false],['English → German',true]].forEach(([l,r],i)=>{const b=h('button',{},l);b.onclick=()=>{[...T.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');
+    DH.flash(C,B.map(x=>({front:`<div class="w">${DH.esc(x.w)}</div>`,back:DH.esc(x.en||'(no meaning yet)')})),{reverse:r});};T.append(b);if(i===0)b.click();});
+  B.forEach((x,i)=>{const m=h('input',{type:'text',value:x.en||'',placeholder:'add meaning…'});m.onchange=()=>{x.en=m.value.trim();save();};
+    const del=h('button',{class:'small'},'✕');del.onclick=()=>{B.splice(i,1);save();renderBank();};
+    L.append(h('tr',{},h('td',{style:'font-weight:700'},x.w),h('td',{},m),h('td',{},del)));});}
+renderBank();
+// Fehlerheft
+function renderMiss(filter){const tb=document.getElementById('misses');tb.innerHTML='';
+  const list=state.miss.filter(m=>!filter||m.topic===filter);
+  if(!list.length){tb.append(h('tr',{},h('td',{class:'muted'},'No mistakes logged yet. Go make some — that’s how this works.')));return;}
+  tb.append(h('tr',{},h('th',{},'Topic'),h('th',{},'Question'),h('th',{},'You wrote'),h('th',{},'Correct')));
+  list.slice(0,80).forEach(m=>tb.append(h('tr',{},h('td',{class:'small'},m.topic),h('td',{class:'small'},m.prompt),h('td',{class:'small',style:'color:var(--bad)'},m.given),h('td',{class:'small',style:'color:var(--ok);font-weight:700'},m.expected))));}
+const tp=document.getElementById('topics');const counts={};state.miss.forEach(m=>counts[m.topic]=(counts[m.topic]||0)+1);
+let cur=null;Object.entries(counts).sort((a,b)=>b[1]-a[1]).forEach(([t,n])=>{const b=h('button',{class:'small'},`${t} · ${n}`);b.onclick=()=>{cur=cur===t?null:t;[...tp.children].forEach(c=>c.classList.toggle('on',c===b&&cur));renderMiss(cur);};tp.append(b);});
+tp.classList.add('tabs');renderMiss();
+document.getElementById('retry').onclick=()=>{const seen=new Set();const items=state.miss.filter(m=>{const k=m.prompt+'|'+m.expected;if(seen.has(k))return false;seen.add(k);return true;})
+  .slice(0,30).map(m=>({q:m.prompt+`<small>${m.topic}</small>`,a:[m.expected]}));
+  if(!items.length){alert('No mistakes yet!');return;}DH.kbd();DH.typed(document.getElementById('retrybox'),items,{title:'Fehlerheft',topic:'Fehlerheft retry',requeue:true});};
+document.getElementById('clear').onclick=()=>{if(confirm('Clear the whole mistake list?')){state.miss=[];save();renderMiss();tp.innerHTML='';}};
+// checklist
+const items=['Room checked on TUCaN (Kurstermine Grundkurs III/IV)','At the room by 10:25 — late = not allowed in','2+ ballpoint pens, blue or black (no pencil)','Photo ID (Studierendenausweis)','Matrikelnummer written down','Phone off, watch off — everything goes to the Aufsicht','Read every Aufgabenstellung twice, underline key words'];
+const ck=state.check||(state.check={});const cbox=document.getElementById('check');
+items.forEach((t,i)=>{const id='c'+i;const cb=h('input',{type:'checkbox',id});cb.checked=!!ck[i];cb.onchange=()=>{ck[i]=cb.checked;save();};
+  cbox.append(h('div',{style:'padding:4px 0'},cb,' ',h('label',{for:id},t)));});
+</script>
+</body></html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All vocab · card games</title><link rel="stylesheet" href="assets/core.css">
+<style>
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.mcard{min-height:80px;border-radius:12px;border:2px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;cursor:pointer;font-weight:600;user-select:none;transition:transform .1s}
+.mcard:active{transform:scale(.97)}
+.mcard.de{font-size:17px}.mcard.en{font-weight:500;color:var(--muted)}
+.mcard.sel{border-color:var(--accent);background:var(--accent-soft)}
+.mcard.ok{border-color:var(--ok);background:var(--ok-soft);opacity:.25;pointer-events:none}
+.mcard.bad{border-color:var(--bad);background:var(--bad-soft)}
+.stat{display:flex;gap:14px;flex-wrap:wrap;font-weight:600;margin:8px 0}
+.artbtns{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.artbtns button{font-size:20px;padding:12px 26px}
+.artbtns button.der{color:var(--der)}.artbtns button.die{color:var(--die)}.artbtns button.das{color:var(--das)}
+.big2{font-size:30px;font-weight:700;text-align:center;margin:18px 0 4px}
+.fbk{text-align:center;min-height:26px;font-weight:600;margin-top:10px}
+#list td:first-child{white-space:nowrap}
+</style></head>
+<body data-day="vocab">
+<div class="wrap">
+<header class="top"><a class="brand" href="index.html">← STUDY HUB</a><span class="pill" id="count"></span></header>
+<h1>All vocab: card games</h1>
+<p class="sub">Every word from the L11–14 pages. Pick lessons, pick a game.</p>
+
+<div class="card">
+  <b>Lessons:</b> <div class="tabs" id="lessons"></div>
+  <b>Game:</b> <div class="tabs" id="games"></div>
+</div>
+<div class="card" id="game"></div>
+<div class="card">
+  <h2>📋 Full list</h2>
+  <input type="text" id="q" placeholder="search German or English…" style="width:100%">
+  <div class="scroll" style="max-height:420px"><table class="t small" id="list"></table></div>
+</div>
+</div>
+<script src="assets/core.js"></script>
+<script src="assets/vocab.js"></script>
+<script>
+const {shuffle,plural,state,save}=DH;
+const ALL=window.VOCAB;
+const $=id=>document.getElementById(id);
+let LS=new Set([11,12,13,14]),GAME='match';
+const pool=()=>ALL.filter(v=>LS.has(v.l));
+const de=v=>'<span>'+(v.a?`<span class="${v.a}">${v.a}</span> `:'')+v.w+'</span>';
+const pl=v=>{const p=v.a?plural(v.w,v.p):null;return v.a?(p?'die '+p:'no plural'):'';};
+$('count').textContent=ALL.length+' words';
+
+function tabs(){
+  $('lessons').innerHTML='';
+  [['All',0],['L11',11],['L12',12],['L13',13],['L14',14]].forEach(([n,l])=>{
+    const on=l?LS.has(l)&&LS.size<4:LS.size===4;
+    const b=document.createElement('button');b.textContent=n;if(on)b.className='on';
+    b.onclick=()=>{if(!l)LS=new Set([11,12,13,14]);else if(LS.size===4)LS=new Set([l]);else{LS.has(l)?LS.delete(l):LS.add(l);if(!LS.size)LS=new Set([11,12,13,14]);}tabs();start();};
+    $('lessons').append(b);});
+  $('games').innerHTML='';
+  [['🧩 Match pairs','match'],['🃏 Flip cards','flip'],['🎯 der · die · das','art'],['⚡ Quick quiz','quiz']].forEach(([n,g])=>{
+    const b=document.createElement('button');b.textContent=n;if(g===GAME)b.className='on';
+    b.onclick=()=>{GAME=g;tabs();start();};$('games').append(b);});
+}
+function start(){({match,flip,art,quiz})[GAME]();}
+
+/* 🧩 match: tap a German card, then its English card */
+function match(){
+  const g=$('game');const best=state.vocMatch||null;
+  let words=shuffle(pool()).slice(0,6),sel=null,left=6,miss=0,round=state.vocRound||0,t0=Date.now();
+  const cards=shuffle([...words.map((v,i)=>({i,side:'de',html:de(v)})),...words.map((v,i)=>({i,side:'en',html:v.e}))]);
+  g.innerHTML=`<h2>🧩 Match pairs</h2><p class="small">Tap a German word, then its English meaning. Clear all 6 pairs.</p>
+  <div class="stat"><span id="mLeft">6 pairs left</span><span id="mMiss">0 misses</span>${best?`<span class="muted">best: ${best}s</span>`:''}</div><div class="mgrid" id="mg"></div><div class="fbk" id="mfb"></div>`;
+  cards.forEach(c=>{const d=document.createElement('div');d.className='mcard '+c.side;d.innerHTML=c.html;
+    d.onclick=()=>{
+      if(d.classList.contains('ok'))return;
+      if(!sel||sel.c.side===c.side){if(sel)sel.d.classList.remove('sel');sel={c,d};d.classList.add('sel');return;}
+      const a=sel;sel=null;a.d.classList.remove('sel');
+      if(a.c.i===c.i){a.d.classList.add('ok');d.classList.add('ok');left--;$('mLeft').textContent=left+' pairs left';
+        if(!left){const s=Math.round((Date.now()-t0)/1000);if(!state.vocMatch||s<state.vocMatch)state.vocMatch=s;state.vocRound=round+1;save();
+          $('mfb').innerHTML=`✅ Done in ${s}s with ${miss} misses! <button class="primary" id="nx">Next 6 →</button>`;$('nx').onclick=match;}}
+      else{miss++;$('mMiss').textContent=miss+' misses';[a.d,d].forEach(x=>{x.classList.add('bad');setTimeout(()=>x.classList.remove('bad'),500);});
+        const v=words[a.c.side==='de'?a.c.i:c.i];$('mfb').innerHTML=`${de(v)} = ${v.e}`;}
+    };$('mg').append(d);});
+}
+
+/* 🃏 flip: knew it / again pile */
+function flip(){
+  const g=$('game');let rev=false,pile=shuffle(pool()),total=pile.length,known=0;
+  g.innerHTML=`<h2>🃏 Flip cards</h2><div class="row"><button id="dir">Show English first</button><span class="muted small">Tap the card (or Space) to flip.</span></div>
+  <div class="stat"><span id="fk"></span></div><div class="flash" id="fc"></div>
+  <div class="row" style="justify-content:center;margin-top:12px"><button id="fa">✗ Again</button><button class="primary" id="fy">✓ Knew it</button></div>`;
+  let open=false;
+  function show(){const v=pile[0];$('fk').textContent=`${known} / ${total} known · ${pile.length} left`;
+    if(!v){$('fc').innerHTML='<div class="w">Pile done 🎉</div><div class="pl">Pick other lessons or another game.</div>';return;}
+    const front=rev?`<div class="en">${v.e}</div>`:`<div class="w">${de(v)}</div><div class="pl">${pl(v)}</div>`;
+    const back=rev?`<div class="w">${de(v)}</div><div class="pl">${pl(v)}</div>`:`<div class="en">${v.e}</div>`;
+    $('fc').innerHTML=front+(open?`<hr style="width:60%;border-color:var(--line)">`+back:`<div class="pl" style="margin-top:12px">tap to flip</div>`);}
+  $('fc').onclick=()=>{open=!open;show();};
+  $('fy').onclick=()=>{if(!pile[0])return;pile.shift();known++;open=false;show();};
+  $('fa').onclick=()=>{if(!pile[0])return;const v=pile.shift();pile.splice(Math.min(4,pile.length),0,v);open=false;show();};
+  $('dir').onclick=()=>{rev=!rev;$('dir').textContent=rev?'Show German first':'Show English first';open=false;show();};
+  document.onkeydown=e=>{if(GAME!=='flip'||e.target.tagName==='INPUT')return;if(e.code==='Space'){e.preventDefault();$('fc').click();}if(e.key==='ArrowRight')$('fy').click();if(e.key==='ArrowLeft')$('fa').click();};
+  show();
+}
+
+/* 🎯 der die das */
+function art(){
+  const g=$('game');const nouns=shuffle(pool().filter(v=>v.a));let i=0,streak=0,right=0,n=0;
+  g.innerHTML=`<h2>🎯 der · die · das</h2><div class="stat"><span id="as"></span></div><div class="big2" id="aw"></div><div class="muted" style="text-align:center" id="ae"></div>
+  <div class="artbtns">${['der','die','das'].map(a=>`<button class="${a}" data-a="${a}">${a}</button>`).join('')}</div><div class="fbk" id="afb"></div>`;
+  function show(){const v=nouns[i%nouns.length];$('aw').textContent=v.w;$('ae').textContent=v.e;$('as').textContent=`🔥 streak ${streak} · ${right}/${n} right`;}
+  g.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const v=nouns[i%nouns.length];n++;
+    if(b.dataset.a===v.a){streak++;right++;$('afb').innerHTML=`✅ <span class="${v.a}">${v.a}</span> ${v.w}`;}
+    else{streak=0;$('afb').innerHTML=`❌ it's <span class="${v.a}">${v.a}</span> ${v.w}`;DH.miss('Artikel',v.w+' ('+v.e+')',v.a+' '+v.w,b.dataset.a);}
+    i++;show();});
+  document.onkeydown=e=>{if(GAME!=='art')return;const k={'1':'der','2':'die','3':'das'}[e.key];if(k)g.querySelector(`[data-a="${k}"]`).click();};
+  show();
+}
+
+/* ⚡ quick quiz: German → pick English (4 options) */
+function quiz(){
+  const g=$('game');const P=pool();let q=shuffle(P),i=0,right=0;
+  g.innerHTML=`<h2>⚡ Quick quiz</h2><div class="stat"><span id="qs"></span></div><div class="big2" id="qw"></div><div class="opts" id="qo" style="display:grid;gap:8px;max-width:520px;margin:12px auto"></div><div class="fbk" id="qfb"></div>`;
+  function show(){const v=q[i%q.length];$('qs').textContent=`${right}/${i} right`;$('qw').innerHTML=de(v);
+    const wrong=shuffle(P.filter(x=>x.e!==v.e)).slice(0,3);const o=shuffle([v,...wrong]);$('qo').innerHTML='';
+    o.forEach(x=>{const b=document.createElement('button');b.textContent=x.e;b.onclick=()=>{
+      if(x===v){right++;b.classList.add('right');$('qfb').textContent='✅';}
+      else{b.classList.add('wrong');[...$('qo').children].find(c=>c.textContent===v.e).classList.add('right');$('qfb').innerHTML=`❌ ${de(v)} = ${v.e}`;}
+      [...$('qo').children].forEach(c=>c.disabled=true);i++;setTimeout(show,x===v?600:1600);};$('qo').append(b);});}
+  show();
+}
+
+/* list */
+function list(){const s=$('q').value.toLowerCase().trim();
+  $('list').innerHTML='<tr><th>L</th><th>German</th><th>Plural</th><th>English</th></tr>'+ALL.filter(v=>!s||(v.w+' '+v.e).toLowerCase().includes(s)).map(v=>`<tr><td>${v.l}</td><td>${de(v)}</td><td class="muted">${v.a?(plural(v.w,v.p)||'–'):''}</td><td>${v.e}</td></tr>`).join('');}
+$('q').oninput=list;
+tabs();start();list();
+</script>
+</body></html>

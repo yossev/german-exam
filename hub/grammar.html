@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All grammar · IF → THEN</title><link rel="stylesheet" href="assets/core.css">
+<style>
+.qflow{display:grid;gap:10px;margin:12px 0}
+.qstep{border-radius:10px;padding:12px 14px;border:2px solid var(--line);background:var(--bg)}
+.qstep .q{font-weight:700;font-size:16px}
+.qstep .yes{margin-top:6px;font-size:16px}
+.qstep .yes b.end{font-size:19px;color:var(--accent)}
+.qstep .ex{margin-top:4px;opacity:.85}
+.qstep .no{margin-top:6px;font-size:13px;opacity:.7}
+.c0{border-color:#888}.c1{border-color:#9b59b6}.c2{border-color:#3498db}.c3{border-color:#e67e22}.c4{border-color:#2ecc71}.c5{border-color:#e74c3c}.c6{border-color:#1abc9c}
+.router a{color:var(--accent);font-weight:700}
+.router .qstep:hover{border-color:var(--accent)}
+.nextsec{margin-top:10px;text-align:right}
+</style></head>
+<body data-day="grammar">
+<div class="wrap">
+<header class="top"><a class="brand" href="index.html">← STUDY HUB</a><span class="pill">all grammar · L11–14</span></header>
+<h1>All grammar: IF → THEN</h1>
+<p><a class="btn primary" href="drills.html">💪 Practise: one mix per topic + full grammar exam →</a></p>
+<p class="sub">Every topic is a list of questions. <b>Ask them in order and stop at the first YES.</b> Start at 0 if you don't know which topic a task is about.</p>
+
+<nav class="nav" id="nav"></nav>
+<div id="out"></div>
+</div>
+<script src="assets/core.js"></script>
+<script>
+// each section: id, title, intro, steps [question, then, example], tip
+const S=[
+{id:'g0',t:'0 · Which rule do I need?',intro:'Look at the gap or the task. Tap the topic.',router:1,steps:[
+ ['A verb gap in the past (gestern, letztes Jahr…)?','<a href="#g1">→ 1 Past: 1 word or 2</a>'],
+ ['A gap after hat / ist / habe … at the end?','<a href="#g2">→ 2 hat or ist</a> + <a href="#g3">3 ge-word</a>'],
+ ['war / hatte / konnte / musste …?','<a href="#g4">→ 4 Präteritum forms</a>'],
+ ['Polite request, wish, “would / could”?','<a href="#g5">→ 5 hätte · wäre · könnte · würde</a>'],
+ ['A gap for dem / der / den / mir / ihm …?','<a href="#g6">→ 6 Dativ or Akkusativ</a> + <a href="#g7">7 pronouns</a>'],
+ ['Two things in one sentence (geben, schenken, zeigen)?','<a href="#g8">→ 8 Order of 2 objects</a>'],
+ ['A gap for an adjective ending?','<a href="#g9">→ 9 Adjective endings</a>'],
+ ['weil / dass / wenn / wann / denn — or where does the verb go?','<a href="#g10">→ 10 Which little word</a> + <a href="#g11">11 Verb position</a>'],
+ ['Writing an email?','<a href="#g12">→ 12 Email recipe</a>'],
+]},
+{id:'g1',t:'1 · Past: 1 word or 2?',steps:[
+ ['Is the verb sein, haben or a modal (können, müssen, wollen, dürfen, sollen)?','<b class="end">1 word</b> (Präteritum) → go to 4','Ich <b>war</b> krank. · Ich <b>musste</b> arbeiten.'],
+ ['Any other verb?','<b class="end">2 words</b>: hat / ist + ge-word → go to 2','Ich <b>habe</b> Pizza <b>gegessen</b>.'],
+]},
+{id:'g2',t:'2 · hat or ist?',steps:[
+ ['Do you move from A → B? (fahren, gehen, fliegen, kommen, umziehen)','<b class="end">ist</b>','Ich <b>bin</b> nach Berlin <b>umgezogen</b>.'],
+ ['Do you change? (aufstehen, aufwachen, werden, passieren)','<b class="end">ist</b>','Er <b>ist</b> um 7 <b>aufgestanden</b>.'],
+ ['Is it sein or bleiben?','<b class="end">ist</b>','Ich <b>bin</b> zu Hause <b>geblieben</b>.'],
+ ['Everything else (also staying still: wohnen, sitzen, schlafen)','<b class="end">hat</b>','Wir <b>haben</b> in Kairo <b>gewohnt</b>.'],
+],tip:'Hook: <b>ist = movement or change</b>. Everything else = hat.'},
+{id:'g3',look:1,t:'3 · Making the ge-word (Partizip II)',steps:[
+ ['Does it start with be- ver- er- ent- emp- zer-, or end in -ieren?','<b class="end">no ge</b>','verstanden · bekommen · studiert'],
+ ['Does it start with an- auf- ein- mit- aus- vor- um- zu- ab-?','<b class="end">ge in the middle</b>','an<b>ge</b>fangen · ein<b>ge</b>kauft · um<b>ge</b>zogen'],
+ ['None of these?','<b class="end">ge at the start</b>','<b>ge</b>lernt · <b>ge</b>schrieben'],
+ ['…and the end: is it an irregular verb? (learn the list)','<b class="end">-en</b><br>middle stays: fahren · schlafen · fangen · kommen · lesen · sehen · geben · essen · laufen · tragen · waschen · rufen · halten<br>middle changes: trinken → getrunken · schreiben → geschrieben · gehen → gegangen · finden → gefunden · sprechen → gesprochen · nehmen → genommen · helfen → geholfen · bleiben → geblieben','ge<b>fahr</b>en · an<b>ge</b>fang<b>en</b> · getrunk<b>en</b>'],
+ ['Everything else (normal verbs)','<b class="end">-t</b> (stem ends in t/d → <b>-et</b>)','gelern<b>t</b> · gemach<b>t</b> · eingekauf<b>t</b> · gearbeit<b>et</b>'],
+]},
+{id:'g4',look:1,t:'4 · Präteritum forms',steps:[
+ ['sein?','<b class="end">war</b>','ich war · du warst · wir waren · ihr wart'],
+ ['haben?','<b class="end">hatte</b>','ich hatte · du hattest · wir hatten'],
+ ['A modal verb?','<b class="end">drop the dots + -te</b>','können → konnte · müssen → musste · dürfen → durfte · wollen → wollte · sollen → sollte'],
+ ['möchten?','<b class="end">wollte</b>','Ich wollte Ärztin werden.'],
+ ['Which ending?','<b class="end">ich = er (no ending)</b> · du -st · wir/sie -n · ihr -t','ich konnte · er konnte · du konntest · wir konnten'],
+],tip:'<b>Dots trap:</b> hatte = had · <b>hätte</b> = would have · war = was · <b>wäre</b> = would be · konnte = could (past) · <b>könnte</b> = could (polite)'},
+{id:'g5',t:'5 · Polite: hätte · wäre · könnte · würde',steps:[
+ ['Is there another verb at the end?','<b class="end">würde</b> (or könnte) + verb last','Ich <b>würde</b> gern Kaffee <b>trinken</b>. · <b>Könnten</b> Sie mir <b>helfen</b>?'],
+ ['Do you want to HAVE something? (no other verb)','<b class="end">hätte</b>','Ich <b>hätte</b> gern einen Kaffee.'],
+ ['Is it sein? (would be)','<b class="end">wäre</b>','Das <b>wäre</b> toll. · <b>Wären</b> Sie so nett …?'],
+ ['Which ending?','same as past: ich = er (no ending) · du -st · wir/Sie -n · ihr -t','ich hätte · du hättest · Sie hätten'],
+],tip:'Polite = add dots: hatte → h<b>ä</b>tte · war → w<b>ä</b>re · konnte → k<b>ö</b>nnte. Order “Warten Sie!” → <b>Würden</b> Sie bitte warten?'},
+{id:'g6',t:'6 · Dativ or Akkusativ?',steps:[
+ ['After mit · von · bei · zu · aus · nach · seit?','<b class="end">Dativ</b>','mit <b>dem</b> Bus · zu <b>der</b> (zur) Uni'],
+ ['Verb is helfen · danken · gefallen · schmecken · gehören · passen · gratulieren?','<b class="end">Dativ</b>','Das Kleid gefällt <b>mir</b>. · Ich helfe <b>dem</b> Mann.'],
+ ['Is it the PERSON who gets / receives something? (geben, schenken, zeigen, empfehlen, kaufen)','<b class="end">Dativ</b> (the thing = Akkusativ)','Ich gebe <b>dem</b> Kind <b>einen</b> Ball.'],
+ ['The thing the verb directly hits? (haben, sehen, suchen, kaufen …)','<b class="end">Akkusativ</b>','Ich suche <b>einen</b> Job.'],
+]},
+{id:'g7',look:1,t:'7 · The forms',steps:[
+ ['Dativ + der / das noun?','<b class="end">dem</b> · einem · keinem · meinem','mit dem Bus · mit einem Freund'],
+ ['Dativ + die noun?','<b class="end">der</b> · einer · keiner · meiner','mit der Bahn · mit meiner Mutter'],
+ ['Dativ + plural?','<b class="end">den + noun gets -n</b>','mit den Kinder<b>n</b>'],
+ ['Akkusativ: only der changes!','<b class="end">der → den · ein → einen</b> (das / die stay)','Ich habe einen Bruder.'],
+ ['Pronoun? (who gets it)','<b class="end">mir · dir · ihm · ihr · uns · euch · ihnen · Ihnen</b>','Kannst du <b>mir</b> helfen?'],
+ ['Pronoun? (the thing / person directly hit)','<b class="end">mich · dich · ihn · sie · es · uns · euch · sie · Sie</b>','Ich sehe <b>ihn</b>.'],
+],tip:'Hook: Dativ ends in <b>-m / -r / -n</b> (dem, der, den…n) · ich→<b>mir</b>, du→<b>dir</b>, er→<b>ihm</b> (“him”), sie→<b>ihr</b>, Sie→<b>Ihnen</b>.'},
+{id:'g8',t:'8 · Order of two objects',steps:[
+ ['Is the THING a pronoun (es, ihn, sie)?','<b class="end">thing first</b>, then person','Ich gebe <b>es</b> ihm.'],
+ ['Otherwise','<b class="end">person (Dativ) first</b>, then thing','Ich gebe <b>ihm</b> das Buch. · Ich gebe <b>dem Kind</b> das Buch.'],
+]},
+{id:'g9',t:'9 · Adjective endings',intro:'Look only at the word right before the adjective.',steps:[
+ ['After ist / sind / finde?','<b class="end">no ending</b>','Das Haus ist alt.'],
+ ['NO word before it?','steal der/das/die: <b class="end">der→-er · das→-es · die→-e · plural→-e</b><br>after mit/in/von (Dativ): der/das-noun → <b class="end">-em</b> · die-noun → <b class="end">-er</b>','klein<b>er</b> Balkon · hell<b>es</b> Licht · mit groß<b>em</b> Balkon · in zentral<b>er</b> Lage'],
+ ['Word ends in -n or -m, or Dativ, or plural?','<b class="end">-en</b>','einen groß<b>en</b> Park · mit dem neu<b>en</b> Herd · die alt<b>en</b> Häuser'],
+ ['Just ein / kein / mein (nothing after the n)?','der-noun → <b class="end">-er</b> · das-noun → <b class="end">-es</b>','ein ruhig<b>er</b> Stadtteil · ein schön<b>es</b> Viertel'],
+ ['Anything left (der · das · die · eine)','<b class="end">-e</b>','der groß<b>e</b> Garten · eine schön<b>e</b> Lage'],
+],tip:'Spelling: hoch → <b>hoh</b>e · dunkel → dunk<b>les</b> · teuer → teu<b>res</b>'+'</div><div class="tip"><b>die = feminine or plural? 3 checks:</b><br>1. Noun ends like a plural: <b>-n / -en / -er / -s</b> or an extra umlaut (Nachbar<b>n</b>, Häuser) → plural<br>2. You know the singular is <b>der / das</b> → “die” can only be plural (<b>der</b> Nachbar → die Nachbarn)<br>3. Verb: <b>sind / haben</b> → plural · <b>ist / hat</b> → singular<br>Hook: <b>die + a der/das word = plural.</b> Feminine words usually end in -e, -ung, -heit, -keit, -ion, -schaft (but -e can also be plural: die Tage).'},
+{id:'g10',t:'10 · weil · dass · wenn · wann · denn',steps:[
+ ['Giving a reason?','<b class="end">weil</b> (verb last) · <b>denn</b> (verb stays 2nd)','…, weil ich krank <b>bin</b>. · …, denn ich <b>bin</b> krank.'],
+ ['After sagen, denken, glauben, hoffen, finden, wissen, es ist wichtig …?','<b class="end">dass</b> (verb last)','Ich glaube, dass er recht <b>hat</b>.'],
+ ['A condition (“if”), or “whenever”?','<b class="end">wenn</b> (verb last)','Wenn ich Zeit <b>habe</b>, komme ich.'],
+ ['A question about time (“when?”)?','<b class="end">wann</b>','<b>Wann</b> kommst du? · Ich weiß nicht, wann er kommt.'],
+],tip:'Hook: <b>wann = question</b> (both have a), <b>wenn = if</b>. <b>denn</b> is the only one that doesn\'t push the verb to the end.'},
+{id:'g11',t:'11 · Where does the verb go?',steps:[
+ ['Normal sentence?','conjugated verb <b class="end">2nd</b> · other verb (ge-word, infinitive) <b class="end">last</b>','Gestern <b>habe</b> ich viel <b>gelernt</b>.'],
+ ['Sentence doesn\'t start with ich/er…?','person comes <b class="end">right after the verb</b>','Morgen <b>gehe ich</b> … ✅ · Morgen ich gehe ❌'],
+ ['Yes/no question?','verb <b class="end">1st</b>','<b>Hast</b> du das verstanden?'],
+ ['After weil / dass / wenn?','conjugated verb <b class="end">LAST</b>','…, weil ich arbeiten <b>muss</b>. · …, dass er gekommen <b>ist</b>.'],
+ ['Sentence STARTS with Wenn / Weil / Dass-part?','<b class="end">verb , verb</b>','Wenn ich Zeit <b>habe</b>, <b>komme</b> ich.'],
+],tip:'The teacher\'s rule: <b>main sentence = verb 2nd · side sentence = verb at the end.</b>'},
+{id:'g12',look:1,t:'12 · Email recipe',steps:[
+ ['Formal (landlord, company, Herr / Frau …)?','<b class="end">Sehr geehrte Frau X, / Sehr geehrter Herr X,</b> … <b class="end">Mit freundlichen Grüßen</b>','use <b>Sie · Ihnen · Ihr</b> (capital S, I) · Könnten Sie …? Ich hätte gern …'],
+ ['Informal (friend)?','<b class="end">Liebe Lena, / Lieber Tim,</b> … <b class="end">Viele Grüße / Liebe Grüße</b>','use <b>du · dir · dein</b>'],
+ ['First word after the greeting comma?','<b class="end">small letter</b>','Sehr geehrter Herr Wagner,<br>ich interessiere mich für …'],
+ ['Which points?','<b class="end">answer EVERY bullet in the task</b> — 1–2 sentences each','A missed bullet = lost points. Tick them off.'],
+]},
+];
+const COLS=['c1','c2','c3','c4','c5','c6','c0'];
+const nav=document.getElementById('nav'),out=document.getElementById('out');
+S.forEach((s,si)=>{
+  nav.insertAdjacentHTML('beforeend',`<a href="#${s.id}">${s.t.replace(' · ',' ')}</a>`);
+  const steps=s.steps.map((st,i)=>{
+    const last=i===s.steps.length-1;
+    if(s.router)return `<div class="qstep ${COLS[i%COLS.length]}"><div class="q">${st[0]}</div><div class="yes">${st[1]}</div></div>`;
+    return `<div class="qstep ${COLS[i%COLS.length]}"><div class="q">${i+1}. ${st[0]}</div><div class="yes">${s.look||(last&&!/\?$/.test(st[0]))?'→':'YES →'} ${st[1]}</div>${st[2]?`<div class="ex">${st[2]}</div>`:''}${last||s.look?'':`<div class="no">no → go to ${i+2}</div>`}</div>`;
+  }).join('');
+  const nx=S[si+1];
+  out.insertAdjacentHTML('beforeend',`<section class="card" id="${s.id}"><h2>${s.t}</h2>${s.intro?`<p><b>${s.intro}</b></p>`:''}<div class="qflow ${s.router?'router':''}">${steps}</div>${s.tip?`<div class="tip">${s.tip}</div>`:''}<div class="nextsec">${nx?`<a class="btn" href="#${nx.id}">Next: ${nx.t} ↓</a>`:'<a class="btn primary" href="index.html">Done → back to hub</a>'}</div></section>`);
+});
+</script>
+</body></html>
